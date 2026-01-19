@@ -81,7 +81,6 @@ fun AvatarOptionsScreen(
     }
 }
 
-// Componente pequeño para cada botón de opción
 @Composable
 fun AvatarOptionItem(text: String, icon: ImageVector, onClick: () -> Unit) {
     Card(
