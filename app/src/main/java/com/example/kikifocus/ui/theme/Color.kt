@@ -26,6 +26,7 @@ val KikiDarkGradientBrush = Brush.verticalGradient(
 val DarkNavBackground = Color(0xFF151520)
 val DarkTextPrimary = Color(0xFFFFFFFF)
 val Pink400 = Color(0xFFF472B6)
+val Pink100 = Color(0xFFF8BBD0)
 val PurplePrimary = Color(0xFFC084FC)
 val PurpleDark = Color(0xFFA855F7)
 val PurpleLightBorder = Color(0xFFE9D5FF)
