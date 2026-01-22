@@ -2,20 +2,9 @@ package com.example.kikifocus.ui.theme.screens
 
 import android.util.Patterns
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -25,42 +14,55 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kikifocus.ui.theme.PurplePrimary
 import com.example.kikifocus.ui.theme.TextGray
-import com.example.kikifocus.ui.theme.components.GlassCard
-import com.example.kikifocus.ui.theme.components.KikiBackground
-import com.example.kikifocus.ui.theme.components.KikiGradientButton
-import com.example.kikifocus.ui.theme.components.KikiInput
-
+import com.example.kikifocus.ui.theme.components.*
 @Composable
-fun LoginScreen(onLogin: (String) -> Unit, onRegisterClick: () -> Unit) {
+fun LoginScreen(onLogin: (String, String) -> Unit, onRegisterClick: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var emailError by remember { mutableStateOf(false) }
-    var passwordError by remember { mutableStateOf(false) }
+    var emailError by remember { mutableStateOf<String?>(null) }
+    var passwordError by remember { mutableStateOf<String?>(null) }
 
     fun validateAndLogin() {
-        emailError = !Patterns.EMAIL_ADDRESS.matcher(email).matches()
-        passwordError = password.length < 6
-        if (!emailError && !passwordError) onLogin(email)
+        emailError = null; passwordError = null
+        var isValid = true
+        if (email.isBlank()) { emailError = "Campo obligatorio"; isValid = false }
+        else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { emailError = "Correo no válido"; isValid = false }
+        if (password.isBlank()) { passwordError = "Campo obligatorio"; isValid = false }
+        if (isValid) onLogin(email, password)
     }
 
     KikiBackground {
-
-        Text("✨", fontSize = 45.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 60.dp, start = 30.dp).alpha(0.6f))
-        Text("🌙", fontSize = 35.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 120.dp, end = 30.dp).alpha(0.6f))
+        Text("✨", fontSize = 50.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 50.dp, start = 30.dp).alpha(0.8f))
+        Text("🌙", fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 40.dp, end = 30.dp).alpha(0.8f))
 
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Kiki Focus", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = PurplePrimary)
-                    Text("Tu espacio seguro de estudio ✨", color = TextGray, fontSize = 14.sp)
-                }
-                Spacer(modifier = Modifier.height(8.dp))
 
-                KikiInput(value = email, onValueChange = { email = it; emailError = false }, label = "Correo electrónico")
-                KikiInput(value = password, onValueChange = { password = it; passwordError = false }, label = "Contraseña", visualTransformation = PasswordVisualTransformation())
+                Text("Kiki Focus", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = PurplePrimary)
+                Text("Tu espacio seguro de concentración ✨", color = TextGray, fontSize = 14.sp)
+                Spacer(modifier = Modifier.height(32.dp))
 
+                KikiInput(
+                    value = email,
+                    onValueChange = { email = it; emailError = null },
+                    label = "Correo electrónico",
+                    isError = emailError != null,
+                    errorMessage = emailError
+                )
                 Spacer(modifier = Modifier.height(16.dp))
+
+                KikiInput(
+                    value = password,
+                    onValueChange = { password = it; passwordError = null },
+                    label = "Contraseña",
+                    visualTransformation = PasswordVisualTransformation(),
+                    isError = passwordError != null,
+                    errorMessage = passwordError
+                )
+                Spacer(modifier = Modifier.height(32.dp))
+
                 KikiGradientButton(text = "Ingresar", onClick = { validateAndLogin() })
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("¿No tienes cuenta? ", fontSize = 14.sp, color = TextGray)

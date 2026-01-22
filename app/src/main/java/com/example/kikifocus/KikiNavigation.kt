@@ -1,63 +1,93 @@
 package com.example.kikifocus
+
+import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.kikifocus.ui.theme.screens.AvatarSelectorScreen
 import com.example.kikifocus.ui.theme.screens.LoginScreen
 import com.example.kikifocus.ui.theme.screens.MainScreen
 import com.example.kikifocus.ui.theme.screens.RegisterScreen
+import com.example.kikifocus.utils.AppViewModel
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.auth.userProfileChangeRequest
 
 @Composable
-fun KikiApp() {
+fun KikiApp(appViewModel: AppViewModel) {
     val navController = rememberNavController()
-    val viewModel: MainViewModel = viewModel()
-
+    val context = LocalContext.current
     NavHost(navController = navController, startDestination = "login") {
-
-        //LOGIN
         composable("login") {
             LoginScreen(
-                onLogin = { email ->
-                    viewModel.login(email)
-                    navController.navigate("main") { popUpTo("login") { inclusive = true } }
+                onLogin = { email, password ->
+                    appViewModel.showLoading {
+                        val auth = Firebase.auth
+                        auth.signInWithEmailAndPassword(email, password)
+                            .addOnCompleteListener { task ->
+                                appViewModel.stopLoading()
+                                if (task.isSuccessful) {
+                                    navController.navigate("home") {
+                                        popUpTo("login") { inclusive = true }
+                                    }
+                                } else {
+                                    val exception = task.exception
+                                    val errorMessage = when {
+                                        exception?.message?.contains("user-not-found") == true ||
+                                                exception?.message?.contains("INVALID_LOGIN_CREDENTIALS") == true -> "El correo no está registrado o credenciales inválidas."
+
+                                        exception is com.google.firebase.auth.FirebaseAuthInvalidUserException -> "El correo no existe."
+                                        exception is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException -> "Contraseña incorrecta."
+                                        else -> "Error: ${exception?.localizedMessage}"
+                                    }
+                                    Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
+                                }
+                            }
+                    }
                 },
                 onRegisterClick = {
                     navController.navigate("register")
                 }
             )
         }
-
-        //REGISTRO
         composable("register") {
-            RegisterScreen(
-                onRegister = { name ->
-                    viewModel.userName = name
-                    navController.navigate("avatar")
+            RegisterScreen (
+                onRegister = { name, email, password ->
+                    appViewModel.showLoading {
+                        val auth = Firebase.auth
+                        auth.createUserWithEmailAndPassword(email, password)
+                            .addOnSuccessListener { result ->
+                                val profileUpdates = userProfileChangeRequest { displayName = name }
+                                result.user?.updateProfile(profileUpdates)
+                                    ?.addOnCompleteListener {
+                                        appViewModel.stopLoading()
+                                        navController.navigate("home") {
+                                            popUpTo("login") { inclusive = true }
+                                        }
+                                    }
+                            }
+                            .addOnFailureListener { e ->
+                                appViewModel.stopLoading()
+                                Toast.makeText(context, "Error: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+                            }
+                    }
                 },
                 onBackToLogin = {
                     navController.popBackStack()
                 }
             )
         }
-
-        //AVATAR
-        composable("avatar") {
-            AvatarSelectorScreen(
-                onAvatarSelected = { avatar ->
-                    viewModel.userAvatar = avatar
-                    navController.navigate("main") { popUpTo("register") { inclusive = true } }
-                }
-            )
-        }
-
-        //MAIN
-        composable("main") {
+        composable("home") {
+            val mainViewModel: MainViewModel = viewModel()
             MainScreen(
-                viewModel = viewModel,
+                viewModel = mainViewModel,
                 onLogout = {
-                    navController.navigate("login") { popUpTo("main") { inclusive = true } }
+                    Firebase.auth.signOut()
+                    navController.navigate("login") {
+                        popUpTo("home") { inclusive = true }
+                    }
                 }
             )
         }
