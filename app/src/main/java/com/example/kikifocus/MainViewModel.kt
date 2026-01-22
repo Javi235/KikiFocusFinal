@@ -33,22 +33,22 @@ class MainViewModel : ViewModel() {
         }
     }
     fun obtenerClima(ciudad: String) {
-            viewModelScope.launch {
-                try {
-                    val retrofit = Retrofit.Builder()
-                        .baseUrl("https://api.openweathermap.org/")
-                        .addConverterFactory(GsonConverterFactory.create())
-                        .build()
-                    val api = retrofit.create(WeatherApi::class.java)
-                    val response = api.getWeather(ciudad, "89ddb671cc7a1349dbd4a29234875f88")
-                    temperatura = "${response.main.temp.toInt()}°C"
-                    val iconCode = response.weather[0].icon
-                    iconoClimaUrl = "https://openweathermap.org/img/wn/$iconCode@2x.png"
+        viewModelScope.launch {
+            try {
+                val retrofit = Retrofit.Builder()
+                    .baseUrl("https://api.openweathermap.org/")
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build()
+                val api = retrofit.create(WeatherApi::class.java)
+                val response = api.getWeather(ciudad, "89ddb671cc7a1349dbd4a29234875f88")
+                temperatura = "${response.main.temp.toInt()}°C"
+                val iconCode = response.weather[0].icon
+                iconoClimaUrl = "https://openweathermap.org/img/wn/$iconCode@2x.png"
 
-                } catch (e: Exception) {
-                    println("Error obteniendo clima: ${e.message}")
-                    temperatura = "Err"
-                }
+            } catch (e: Exception) {
+                println("Error obteniendo clima: ${e.message}")
+                temperatura = "Err"
             }
+        }
     }
 }

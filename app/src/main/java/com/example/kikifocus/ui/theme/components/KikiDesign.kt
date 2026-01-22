@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kikifocus.ui.theme.*
 
-// 1. FONDO
 @Composable
 fun KikiBackground(
     isDarkTheme: Boolean,
@@ -26,11 +25,10 @@ fun KikiBackground(
     Box(modifier = Modifier.fillMaxSize().background(brush), content = content)
 }
 
-// 2. TARJETA CRISTAL FLEXIBLE
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = GlassWhite, // <--- Color por defecto
+    containerColor: Color = GlassWhite,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -47,7 +45,6 @@ fun GlassCard(
     }
 }
 
-// 3. INPUT
 @Composable
 fun KikiInput(
     value: String, onValueChange: (String) -> Unit, label: String,
@@ -80,7 +77,6 @@ fun KikiInput(
     }
 }
 
-// 4. BOTÓN
 @Composable
 fun KikiGradientButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
@@ -94,7 +90,6 @@ fun KikiGradientButton(text: String, onClick: () -> Unit, modifier: Modifier = M
     }
 }
 
-// 5. TARJETA ESTADÍSTICAS FLEXIBLE
 @Composable
 fun PastelStatCard(
     emoji: String,
@@ -103,7 +98,7 @@ fun PastelStatCard(
     backgroundColor: Color,
     iconColor: Color,
     modifier: Modifier = Modifier,
-    textColor: Color = Color.Black // <--- Color de texto flexible
+    textColor: Color = Color.Black
 ) {
     Card(
         modifier = modifier.shadow(2.dp, RoundedCornerShape(20.dp)),

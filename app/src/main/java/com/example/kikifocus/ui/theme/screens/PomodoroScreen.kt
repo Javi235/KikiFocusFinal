@@ -9,7 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,15 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kikifocus.PomodoroViewModel
 import com.example.kikifocus.ui.theme.PurplePrimary
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @Composable
 fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
 
     val haptic = LocalHapticFeedback.current
-    val scope = rememberCoroutineScope()
-
     val animatedProgress by animateFloatAsState(
         targetValue = viewModel.progress,
         animationSpec = androidx.compose.animation.core.tween(durationMillis = 1000),
@@ -45,6 +42,7 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        // Título cambia si terminó el ciclo
         Text(
             text = if (viewModel.showRepeatOption) "¡Ciclo completado! 🎉" else modeTitle,
             style = MaterialTheme.typography.headlineMedium,
@@ -55,6 +53,7 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
         Spacer(modifier = Modifier.height(20.dp))
 
         if (viewModel.showRepeatOption) {
+            // VISTA AL TERMINAR EL DESCANSO
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -86,50 +85,24 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
                 }
             }
         } else {
+            // RELOJ Y CONTROLES NORMALES
             if (!viewModel.isRunning) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-
-                    // BOTÓN MENOS (-) CON DIFERENCIACIÓN DE TOQUE
                     Box(Modifier.size(48.dp).pointerInput(Unit) {
                         detectTapGestures(
-                            onPress = {
-                                val job = scope.launch {
-                                    delay(300L) // Espera para confirmar que es un "long press"
-                                    while (true) {
-                                        viewModel.adjustTime(-60L)
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        delay(100L)
-                                    }
-                                }
-                                try { awaitRelease() } finally { job.cancel() }
-                            },
-                            onTap = {
-                                viewModel.adjustTime(-60L)
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
+                            onPress = { viewModel.startAdjustingTime(-60L) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                                try { awaitRelease() } finally { viewModel.stopAdjustingTime() } },
+                            onTap = { viewModel.adjustTime(-60L); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                         )
                     }, contentAlignment = Alignment.Center) { Icon(Icons.Default.Remove, "Menos", tint = mainColor) }
 
                     Text("Ajustar minutos", fontSize = 14.sp, fontWeight = FontWeight.Medium)
 
-                    // BOTÓN MÁS (+) CON DIFERENCIACIÓN DE TOQUE
                     Box(Modifier.size(48.dp).pointerInput(Unit) {
                         detectTapGestures(
-                            onPress = {
-                                val job = scope.launch {
-                                    delay(300L)
-                                    while (true) {
-                                        viewModel.adjustTime(60L)
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        delay(100L)
-                                    }
-                                }
-                                try { awaitRelease() } finally { job.cancel() }
-                            },
-                            onTap = {
-                                viewModel.adjustTime(60L)
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
+                            onPress = { viewModel.startAdjustingTime(60L) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                                try { awaitRelease() } finally { viewModel.stopAdjustingTime() } },
+                            onTap = { viewModel.adjustTime(60L); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                         )
                     }, contentAlignment = Alignment.Center) { Icon(Icons.Default.Add, "Más", tint = mainColor) }
                 }
