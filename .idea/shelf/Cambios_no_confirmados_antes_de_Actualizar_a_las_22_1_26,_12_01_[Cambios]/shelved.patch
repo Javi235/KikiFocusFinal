@@ -1,0 +1,1867 @@
+Index: app/src/main/java/com/example/kikifocus/ui/theme/screens/MainScreen.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme.screens\r\n\r\nimport androidx.compose.foundation.background\r\nimport androidx.compose.foundation.border\r\nimport androidx.compose.foundation.isSystemInDarkTheme\r\nimport androidx.compose.foundation.layout.Arrangement\r\nimport androidx.compose.foundation.layout.Box\r\nimport androidx.compose.foundation.layout.Column\r\nimport androidx.compose.foundation.layout.Row\r\nimport androidx.compose.foundation.layout.Spacer\r\nimport androidx.compose.foundation.layout.fillMaxSize\r\nimport androidx.compose.foundation.layout.fillMaxWidth\r\nimport androidx.compose.foundation.layout.height\r\nimport androidx.compose.foundation.layout.padding\r\nimport androidx.compose.foundation.layout.size\r\nimport androidx.compose.foundation.layout.width\r\nimport androidx.compose.foundation.rememberScrollState\r\nimport androidx.compose.foundation.shape.CircleShape\r\nimport androidx.compose.foundation.shape.RoundedCornerShape\r\nimport androidx.compose.foundation.verticalScroll\r\nimport androidx.compose.material.icons.Icons\r\nimport androidx.compose.material.icons.filled.Home\r\nimport androidx.compose.material.icons.filled.Person\r\nimport androidx.compose.material.icons.filled.Timer\r\nimport androidx.compose.material.icons.outlined.Book\r\nimport androidx.compose.material3.Card\r\nimport androidx.compose.material3.CardDefaults\r\nimport androidx.compose.material3.Icon\r\nimport androidx.compose.material3.NavigationBar\r\nimport androidx.compose.material3.NavigationBarItem\r\nimport androidx.compose.material3.NavigationBarItemDefaults\r\nimport androidx.compose.material3.Scaffold\r\nimport androidx.compose.material3.Text\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.runtime.getValue\r\nimport androidx.compose.runtime.mutableStateOf\r\nimport androidx.compose.runtime.remember\r\nimport androidx.compose.runtime.setValue\r\nimport androidx.compose.ui.Alignment\r\nimport androidx.compose.ui.Modifier\r\nimport androidx.compose.ui.draw.clip\r\nimport androidx.compose.ui.draw.shadow\r\nimport androidx.compose.ui.graphics.Color\r\nimport androidx.compose.ui.text.font.FontWeight\r\nimport androidx.compose.ui.unit.dp\r\nimport androidx.compose.ui.unit.sp\r\nimport com.example.kikifocus.MainViewModel\r\nimport com.example.kikifocus.ui.theme.BlueIcon\r\nimport com.example.kikifocus.ui.theme.BluePastel\r\nimport com.example.kikifocus.ui.theme.DarkNavBackground\r\nimport com.example.kikifocus.ui.theme.GreenIcon\r\nimport com.example.kikifocus.ui.theme.GreenPastel\r\nimport com.example.kikifocus.ui.theme.OrangeIcon\r\nimport com.example.kikifocus.ui.theme.OrangePastel\r\nimport com.example.kikifocus.ui.theme.Pink400\r\nimport com.example.kikifocus.ui.theme.PurpleIcon\r\nimport com.example.kikifocus.ui.theme.PurpleLightBorder\r\nimport com.example.kikifocus.ui.theme.PurplePastel\r\nimport com.example.kikifocus.ui.theme.PurplePrimary\r\nimport com.example.kikifocus.ui.theme.TextGray\r\nimport com.example.kikifocus.ui.theme.components.GlassCard\r\nimport com.example.kikifocus.ui.theme.components.KikiBackground\r\nimport com.example.kikifocus.ui.theme.components.PastelStatCard\r\n\r\n@Composable\r\nfun MainScreen(viewModel: MainViewModel, onLogout: () -> Unit) {\r\n    var selectedTab by remember { mutableStateOf(0) }\r\n    val isDark = isSystemInDarkTheme()\r\n\r\n    Scaffold(\r\n\r\n        bottomBar = {\r\n            NavigationBar(\r\n                containerColor = if (isDark) DarkNavBackground else Color.White,\r\n                tonalElevation = 8.dp\r\n            ) {\r\n                val items = listOf(\"Inicio\" to Icons.Default.Home, \"Pomodoro\" to Icons.Default.Timer, \"Estudio\" to Icons.Outlined.Book, \"Perfil\" to Icons.Default.Person)\r\n                items.forEachIndexed { index, item ->\r\n                    val isSelected = selectedTab == index\r\n                    NavigationBarItem(\r\n                        icon = { Icon(item.second, contentDescription = item.first) },\r\n                        label = { Text(item.first) },\r\n                        selected = isSelected,\r\n                        onClick = { selectedTab = index },\r\n                        colors = NavigationBarItemDefaults.colors(\r\n                            selectedIconColor = Color.White,\r\n                            selectedTextColor = if(isDark) Color.White else PurplePrimary,\r\n                            indicatorColor = if (isSelected) Pink400 else Color.Transparent,\r\n                            unselectedIconColor = if(isDark) Color.Gray else TextGray,\r\n                            unselectedTextColor = if(isDark) Color.Gray else TextGray\r\n                        )\r\n                    )\r\n                }\r\n            }\r\n        }\r\n    ) { paddingValues ->\r\n\r\n        KikiBackground {\r\n            Column(\r\n                modifier = Modifier\r\n                    .padding(paddingValues)\r\n                    .fillMaxSize()\r\n                    .verticalScroll(rememberScrollState())\r\n                    .padding(24.dp)\r\n            ) {\r\n                //BARRA SUPERIOR\r\n                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {\r\n                    //Saludo\r\n                    GlassCard(modifier = Modifier.fillMaxWidth()) {\r\n                        Row(verticalAlignment = Alignment.CenterVertically) {\r\n                            Box(\r\n                                modifier = Modifier\r\n                                    .size(50.dp)\r\n                                    .clip(CircleShape)\r\n                                    .background(Color.White)\r\n                                    .border(2.dp, PurpleLightBorder, CircleShape),\r\n                                contentAlignment = Alignment.Center\r\n                            ) {\r\n                                Text(viewModel.userAvatar, fontSize = 24.sp)\r\n                            }\r\n                            Spacer(modifier = Modifier.width(12.dp))\r\n                            Column {\r\n                                Text(\"¡Hola, ${viewModel.userName}!\", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)\r\n                                Text(\"¿List@ para brillar hoy?\", fontSize = 14.sp, color = PurplePrimary)\r\n                            }\r\n                        }\r\n                    }\r\n                }\r\n\r\n                Spacer(modifier = Modifier.height(24.dp))\r\n\r\n                //ESTADÍSTICAS\r\n                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {\r\n                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {\r\n                        PastelStatCard(\"\uD83D\uDD25\", \"7 días\", \"Racha actual\", OrangePastel, OrangeIcon, Modifier.weight(1f))\r\n                        PastelStatCard(\"\uD83C\uDFAF\", \"5/8\", \"Objetivos\", GreenPastel, GreenIcon, Modifier.weight(1f))\r\n                    }\r\n                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {\r\n                        PastelStatCard(\"\uD83E\uDDE0\", \"125 m\", \"Enfoque hoy\", BluePastel, BlueIcon, Modifier.weight(1f))\r\n                        PastelStatCard(\"⭐\", \"1,250\", \"Puntos\", PurplePastel, PurpleIcon, Modifier.weight(1f))\r\n                    }\r\n                }\r\n\r\n                Spacer(modifier = Modifier.height(24.dp))\r\n\r\n                DashboardSectionCard(title = \"Progreso Semanal\") {\r\n                    Box(modifier = Modifier.fillMaxWidth().height(150.dp).background(Color(0xFFF3F4F6), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {\r\n                        Text(\"Gráfico de Progreso\", color = TextGray)\r\n                    }\r\n                }\r\n            }\r\n        }\r\n    }\r\n}\r\n\r\n@Composable\r\nfun DashboardSectionCard(title: String, content: @Composable () -> Unit) {\r\n    Card(\r\n        modifier = Modifier.fillMaxWidth().shadow(elevation = 2.dp, shape = RoundedCornerShape(24.dp)),\r\n        shape = RoundedCornerShape(24.dp),\r\n        colors = CardDefaults.cardColors(containerColor = Color.White)\r\n    ) {\r\n        Column(modifier = Modifier.padding(20.dp)) {\r\n            Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Black, modifier = Modifier.padding(bottom = 16.dp))\r\n            content()\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/screens/MainScreen.kt b/app/src/main/java/com/example/kikifocus/ui/theme/screens/MainScreen.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/screens/MainScreen.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/screens/MainScreen.kt	(date 1769092618199)
+@@ -1,168 +1,196 @@
++@file:Suppress("DEPRECATION")
++
+ package com.example.kikifocus.ui.theme.screens
+ 
++import androidx.activity.compose.rememberLauncherForActivityResult
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.border
++import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.isSystemInDarkTheme
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.layout.*
+ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.shape.CircleShape
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.foundation.verticalScroll
+ import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.automirrored.filled.ExitToApp
+ import androidx.compose.material.icons.filled.Home
+ import androidx.compose.material.icons.filled.Person
+ import androidx.compose.material.icons.filled.Timer
+ import androidx.compose.material.icons.outlined.Book
+-import androidx.compose.material3.Card
+-import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.Icon
+-import androidx.compose.material3.NavigationBar
+-import androidx.compose.material3.NavigationBarItem
+-import androidx.compose.material3.NavigationBarItemDefaults
+-import androidx.compose.material3.Scaffold
+-import androidx.compose.material3.Text
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateOf
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
++import androidx.compose.material3.*
++import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.draw.shadow
+ import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.layout.ContentScale
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
++import coil.compose.AsyncImage
++import com.canhub.cropper.CropImageContract
++import com.canhub.cropper.CropImageContractOptions
++import com.canhub.cropper.CropImageOptions
+ import com.example.kikifocus.MainViewModel
+-import com.example.kikifocus.ui.theme.BlueIcon
+-import com.example.kikifocus.ui.theme.BluePastel
+-import com.example.kikifocus.ui.theme.DarkNavBackground
+-import com.example.kikifocus.ui.theme.GreenIcon
+-import com.example.kikifocus.ui.theme.GreenPastel
+-import com.example.kikifocus.ui.theme.OrangeIcon
+-import com.example.kikifocus.ui.theme.OrangePastel
+-import com.example.kikifocus.ui.theme.Pink400
+-import com.example.kikifocus.ui.theme.PurpleIcon
+-import com.example.kikifocus.ui.theme.PurpleLightBorder
+-import com.example.kikifocus.ui.theme.PurplePastel
+-import com.example.kikifocus.ui.theme.PurplePrimary
+-import com.example.kikifocus.ui.theme.TextGray
++import com.example.kikifocus.ui.theme.*
+ import com.example.kikifocus.ui.theme.components.GlassCard
+ import com.example.kikifocus.ui.theme.components.KikiBackground
+ import com.example.kikifocus.ui.theme.components.PastelStatCard
+ 
+ @Composable
+ fun MainScreen(viewModel: MainViewModel, onLogout: () -> Unit) {
+-    var selectedTab by remember { mutableStateOf(0) }
++
++    //ESTADOS
++    var selectedTab by remember { mutableIntStateOf(0) }
++    var showLogoutDialog by remember { mutableStateOf(false) }
+     val isDark = isSystemInDarkTheme()
+-
++    val imageCropLauncher = rememberLauncherForActivityResult(CropImageContract()) { result ->
++        if (result.isSuccessful) {
++            result.uriContent?.let { uri ->
++                viewModel.userAvatar = uri
++            }
++        }
++    }
+     Scaffold(
+-
+         bottomBar = {
+             NavigationBar(
+-                containerColor = if (isDark) DarkNavBackground else Color.White,
+-                tonalElevation = 8.dp
++                containerColor = if (isDark) Color(0xFF1E1B4B) else Color.White
+             ) {
+-                val items = listOf("Inicio" to Icons.Default.Home, "Pomodoro" to Icons.Default.Timer, "Estudio" to Icons.Outlined.Book, "Perfil" to Icons.Default.Person)
++                val items = listOf(
++                    "Inicio" to Icons.Default.Home,
++                    "Pomodoro" to Icons.Default.Timer,
++                    "Estudio" to Icons.Outlined.Book,
++                    "Perfil" to Icons.Default.Person
++                )
+                 items.forEachIndexed { index, item ->
+-                    val isSelected = selectedTab == index
+                     NavigationBarItem(
+                         icon = { Icon(item.second, contentDescription = item.first) },
+                         label = { Text(item.first) },
+-                        selected = isSelected,
++                        selected = selectedTab == index,
+                         onClick = { selectedTab = index },
+                         colors = NavigationBarItemDefaults.colors(
+-                            selectedIconColor = Color.White,
+-                            selectedTextColor = if(isDark) Color.White else PurplePrimary,
+-                            indicatorColor = if (isSelected) Pink400 else Color.Transparent,
+-                            unselectedIconColor = if(isDark) Color.Gray else TextGray,
+-                            unselectedTextColor = if(isDark) Color.Gray else TextGray
++                            selectedIconColor = PurplePrimary,
++                            selectedTextColor = PurplePrimary,
++                            indicatorColor = Pink400.copy(alpha = 0.2f)
+                         )
+                     )
+                 }
+             }
+         }
+-    ) { paddingValues ->
+-
++    ) { padding ->
+         KikiBackground {
+             Column(
+                 modifier = Modifier
+-                    .padding(paddingValues)
++                    .padding(padding)
+                     .fillMaxSize()
+                     .verticalScroll(rememberScrollState())
+                     .padding(24.dp)
+             ) {
+-                //BARRA SUPERIOR
+-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+-                    //Saludo
+-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
++                Row(
++                    verticalAlignment = Alignment.CenterVertically,
++                    modifier = Modifier.fillMaxWidth()
++                ) {
++                    //TARJETA USUARIO
++                    GlassCard(modifier = Modifier.weight(1f)) {
+                         Row(verticalAlignment = Alignment.CenterVertically) {
++                            //Avatar
+                             Box(
+                                 modifier = Modifier
+                                     .size(50.dp)
+                                     .clip(CircleShape)
+-                                    .background(Color.White)
+-                                    .border(2.dp, PurpleLightBorder, CircleShape),
+-                                contentAlignment = Alignment.Center
++                                    .border(2.dp, PurpleLightBorder, CircleShape)
++                                    .clickable {
++                                        //Recorte
++                                        val options = CropImageContractOptions(
++                                            uri = null,
++                                            cropImageOptions = CropImageOptions(
++                                                imageSourceIncludeGallery = true,
++                                                imageSourceIncludeCamera = true,
++                                                fixAspectRatio = true,
++                                                aspectRatioX = 1,
++                                                aspectRatioY = 1
++                                            )
++                                        )
++                                        imageCropLauncher.launch(options)
++                                    }
+                             ) {
+-                                Text(viewModel.userAvatar, fontSize = 24.sp)
++                                AsyncImage(
++                                    model = viewModel.userAvatar,
++                                    contentDescription = "Avatar",
++                                    contentScale = ContentScale.Crop,
++                                    modifier = Modifier.fillMaxSize()
++                                )
+                             }
+                             Spacer(modifier = Modifier.width(12.dp))
++
++                            //Textos
+                             Column {
+-                                Text("¡Hola, ${viewModel.userName}!", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+-                                Text("¿List@ para brillar hoy?", fontSize = 14.sp, color = PurplePrimary)
++                                Text(
++                                    text = "¡Hola, ${viewModel.userName}!",
++                                    fontSize = 18.sp,
++                                    fontWeight = FontWeight.Bold,
++                                    color = PurplePrimary
++                                )
++                                Text("¿Estudiamos?", fontSize = 14.sp, color = TextGray)
+                             }
+                         }
+                     }
+-                }
+ 
++                    Spacer(modifier = Modifier.width(8.dp))
++
++                    //CERRAR SESIÓN
++                    IconButton(
++                        onClick = { showLogoutDialog = true },
++                        modifier = Modifier
++                            .size(48.dp)
++                            .border(1.dp, PurpleLightBorder, CircleShape)
++                            .clip(CircleShape)
++                            .background(Color.White.copy(alpha = 0.5f))
++                    ) {
++                        Icon(
++                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
++                            contentDescription = "Cerrar sesión",
++                            tint = PurplePrimary
++                        )
++                    }
++                }
+                 Spacer(modifier = Modifier.height(24.dp))
+ 
+                 //ESTADÍSTICAS
+-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+-                        PastelStatCard("🔥", "7 días", "Racha actual", OrangePastel, OrangeIcon, Modifier.weight(1f))
+-                        PastelStatCard("🎯", "5/8", "Objetivos", GreenPastel, GreenIcon, Modifier.weight(1f))
+-                    }
+-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+-                        PastelStatCard("🧠", "125 m", "Enfoque hoy", BluePastel, BlueIcon, Modifier.weight(1f))
+-                        PastelStatCard("⭐", "1,250", "Puntos", PurplePastel, PurpleIcon, Modifier.weight(1f))
+-                    }
++                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
++                    PastelStatCard("🔥", "7 días", "Racha", OrangePastel, OrangeIcon, Modifier.weight(1f))
++                    PastelStatCard("🎯", "5/8", "Objetivos", GreenPastel, GreenIcon, Modifier.weight(1f))
++                }
++                Spacer(modifier = Modifier.height(16.dp))
++                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
++                    PastelStatCard("🧠", "125m", "Enfoque", BluePastel, BlueIcon, Modifier.weight(1f))
++                    PastelStatCard("⭐", "1,250", "Puntos", PurplePastel, PurpleIcon, Modifier.weight(1f))
+                 }
+-
+-                Spacer(modifier = Modifier.height(24.dp))
+-
+-                DashboardSectionCard(title = "Progreso Semanal") {
+-                    Box(modifier = Modifier.fillMaxWidth().height(150.dp).background(Color(0xFFF3F4F6), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+-                        Text("Gráfico de Progreso", color = TextGray)
+-                    }
+-                }
+-            }
+-        }
+-    }
+-}
+-
+-@Composable
+-fun DashboardSectionCard(title: String, content: @Composable () -> Unit) {
+-    Card(
+-        modifier = Modifier.fillMaxWidth().shadow(elevation = 2.dp, shape = RoundedCornerShape(24.dp)),
+-        shape = RoundedCornerShape(24.dp),
+-        colors = CardDefaults.cardColors(containerColor = Color.White)
+-    ) {
+-        Column(modifier = Modifier.padding(20.dp)) {
+-            Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.Black, modifier = Modifier.padding(bottom = 16.dp))
+-            content()
++                Spacer(modifier = Modifier.height(80.dp))
++            }
++            //CONFIRMACIÓN
++            if (showLogoutDialog) {
++                AlertDialog(
++                    onDismissRequest = { showLogoutDialog = false },
++                    title = { Text(text = "¿Cerrar sesión?") },
++                    text = { Text("¿Estás segura de que quieres salir de KikiFocus?") },
++                    confirmButton = {
++                        TextButton(
++                            onClick = {
++                                showLogoutDialog = false
++                                onLogout()
++                            }
++                        ) {
++                            Text("Sí, salir")
++                        }
++                    },
++                    dismissButton = {
++                        TextButton(onClick = { showLogoutDialog = false }) {
++                            Text("Cancelar")
++                        }
++                    }
++                )
++            }
+         }
+     }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/MainViewModel.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus\r\n\r\nimport androidx.compose.runtime.getValue\r\nimport androidx.compose.runtime.mutableStateOf\r\nimport androidx.compose.runtime.setValue\r\nimport androidx.lifecycle.ViewModel\r\n\r\nclass MainViewModel : ViewModel() {\r\n    var userName by mutableStateOf(\"\")\r\n    var userEmail by mutableStateOf(\"\")\r\n    var userAvatar by mutableStateOf(\"\uD83D\uDC30\")\r\n\r\n    fun login(email: String) {\r\n        userEmail = email\r\n        userName = email.split(\"@\")[0]\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/MainViewModel.kt b/app/src/main/java/com/example/kikifocus/MainViewModel.kt
+--- a/app/src/main/java/com/example/kikifocus/MainViewModel.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/MainViewModel.kt	(date 1769093884943)
+@@ -4,14 +4,51 @@
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.setValue
+ import androidx.lifecycle.ViewModel
++import androidx.lifecycle.viewModelScope
++import com.example.kikifocus.utils.api.WeatherApi
++import com.google.firebase.Firebase
++import com.google.firebase.auth.auth
++import kotlinx.coroutines.launch
++import retrofit2.Retrofit
++import retrofit2.converter.gson.GsonConverterFactory
+ 
+ class MainViewModel : ViewModel() {
+-    var userName by mutableStateOf("")
+-    var userEmail by mutableStateOf("")
+-    var userAvatar by mutableStateOf("🐰")
++    var userName by mutableStateOf("Kiki Lover")
++    var userAvatar by mutableStateOf<Any>(R.drawable.avatar_kiki)
++
++    var temperatura by mutableStateOf("...")
++    var iconoClimaUrl by mutableStateOf<String?>(null)
+ 
+-    fun login(email: String) {
+-        userEmail = email
+-        userName = email.split("@")[0]
++    init {
++        loadUserData()
++        obtenerClima("Viña del Mar")
++    }
++    private fun loadUserData() {
++        val user = Firebase.auth.currentUser
++        user?.let {
++            userName = it.displayName ?: "Kiki Lover"
++            if (it.photoUrl != null) {
++                userAvatar = it.photoUrl!!
++            }
++        }
++    }
++    fun obtenerClima(ciudad: String) {
++            viewModelScope.launch {
++                try {
++                    val retrofit = Retrofit.Builder()
++                        .baseUrl("https://api.openweathermap.org/")
++                        .addConverterFactory(GsonConverterFactory.create())
++                        .build()
++                    val api = retrofit.create(WeatherApi::class.java)
++                    val response = api.getWeather(ciudad, "89ddb671cc7a1349dbd4a29234875f88")
++                    temperatura = "${response.main.temp.toInt()}°C"
++                    val iconCode = response.weather[0].icon
++                    iconoClimaUrl = "https://openweathermap.org/img/wn/$iconCode@2x.png"
++
++                } catch (e: Exception) {
++                    println("Error obteniendo clima: ${e.message}")
++                    temperatura = "Err"
++                }
++            }
+     }
+ }
+\ No newline at end of file
+Index: .idea/inspectionProfiles/Project_Default.xml
+===================================================================
+diff --git a/.idea/inspectionProfiles/Project_Default.xml b/.idea/inspectionProfiles/Project_Default.xml
+deleted file mode 100644
+--- a/.idea/inspectionProfiles/Project_Default.xml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ /dev/null	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
+@@ -1,50 +0,0 @@
+-<component name="InspectionProjectProfileManager">
+-  <profile version="1.0">
+-    <option name="myName" value="Project Default" />
+-    <inspection_tool class="ComposePreviewDimensionRespectsLimit" enabled="true" level="WARNING" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="ComposePreviewMustBeTopLevelFunction" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="ComposePreviewNeedsComposableAnnotation" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="ComposePreviewNotSupportedInUnitTestFiles" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="GlancePreviewDimensionRespectsLimit" enabled="true" level="WARNING" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="GlancePreviewMustBeTopLevelFunction" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="GlancePreviewNeedsComposableAnnotation" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="GlancePreviewNotSupportedInUnitTestFiles" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewAnnotationInFunctionWithParameters" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewApiLevelMustBeValid" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewDeviceShouldUseNewSpec" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewFontScaleMustBeGreaterThanZero" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewMultipleParameterProviders" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewParameterProviderOnFirstParameter" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-    <inspection_tool class="PreviewPickerAnnotation" enabled="true" level="ERROR" enabled_by_default="true">
+-      <option name="composableFile" value="true" />
+-    </inspection_tool>
+-  </profile>
+-</component>
+\ No newline at end of file
+Index: .idea/.gitignore
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+deleted file mode 100644
+--- a/.idea/.gitignore	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ /dev/null	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
+@@ -1,3 +0,0 @@
+-# Archivos ignorados por defecto
+-/shelf/
+-/workspace.xml
+Index: app/src/main/java/com/example/kikifocus/ui/theme/screens/Register.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme.screens\r\n\r\nimport androidx.compose.foundation.clickable\r\nimport androidx.compose.foundation.layout.Arrangement\r\nimport androidx.compose.foundation.layout.Box\r\nimport androidx.compose.foundation.layout.Row\r\nimport androidx.compose.foundation.layout.Spacer\r\nimport androidx.compose.foundation.layout.fillMaxSize\r\nimport androidx.compose.foundation.layout.fillMaxWidth\r\nimport androidx.compose.foundation.layout.height\r\nimport androidx.compose.foundation.layout.padding\r\nimport androidx.compose.material.icons.Icons\r\nimport androidx.compose.material.icons.filled.ArrowBack\r\nimport androidx.compose.material3.Icon\r\nimport androidx.compose.material3.Text\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.runtime.getValue\r\nimport androidx.compose.runtime.mutableStateOf\r\nimport androidx.compose.runtime.remember\r\nimport androidx.compose.runtime.setValue\r\nimport androidx.compose.ui.Alignment\r\nimport androidx.compose.ui.Modifier\r\nimport androidx.compose.ui.text.font.FontWeight\r\nimport androidx.compose.ui.text.input.PasswordVisualTransformation\r\nimport androidx.compose.ui.unit.dp\r\nimport androidx.compose.ui.unit.sp\r\nimport com.example.kikifocus.ui.theme.PurplePrimary\r\nimport com.example.kikifocus.ui.theme.TextGray\r\nimport com.example.kikifocus.ui.theme.components.GlassCard\r\nimport com.example.kikifocus.ui.theme.components.KikiBackground\r\nimport com.example.kikifocus.ui.theme.components.KikiGradientButton\r\nimport com.example.kikifocus.ui.theme.components.KikiInput\r\n\r\n@Composable\r\nfun RegisterScreen(onRegister: (String) -> Unit, onBackToLogin: () -> Unit) {\r\n    var name by remember { mutableStateOf(\"\") }\r\n    var email by remember { mutableStateOf(\"\") }\r\n    var password by remember { mutableStateOf(\"\") }\r\n    var confirmPass by remember { mutableStateOf(\"\") }\r\n\r\n    KikiBackground {\r\n        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {\r\n            GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {\r\n                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {\r\n                    Icon(Icons.Default.ArrowBack, contentDescription = \"Volver\", tint = TextGray, modifier = Modifier.clickable { onBackToLogin() })\r\n                }\r\n                Text(\"Crea tu cuenta ✨\", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = PurplePrimary)\r\n\r\n                KikiInput(value = name, onValueChange = { name = it }, label = \"Nombre\")\r\n                KikiInput(value = email, onValueChange = { email = it }, label = \"Correo\")\r\n                KikiInput(value = password, onValueChange = { password = it }, label = \"Contraseña\", visualTransformation = PasswordVisualTransformation())\r\n                KikiInput(value = confirmPass, onValueChange = { confirmPass = it }, label = \"Confirmar\", visualTransformation = PasswordVisualTransformation())\r\n\r\n                Spacer(modifier = Modifier.height(16.dp))\r\n                KikiGradientButton(text = \"Crear Cuenta\", onClick = { onRegister(name) })\r\n            }\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/screens/Register.kt b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Register.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/screens/Register.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Register.kt	(date 1769091745791)
+@@ -10,7 +10,7 @@
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.filled.ArrowBack
++import androidx.compose.material.icons.automirrored.filled.ArrowBack
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+@@ -32,27 +32,57 @@
+ import com.example.kikifocus.ui.theme.components.KikiInput
+ 
+ @Composable
+-fun RegisterScreen(onRegister: (String) -> Unit, onBackToLogin: () -> Unit) {
++fun RegisterScreen(onRegister: (String, String, String) -> Unit, onBackToLogin: () -> Unit) {
+     var name by remember { mutableStateOf("") }
+     var email by remember { mutableStateOf("") }
+     var password by remember { mutableStateOf("") }
+     var confirmPass by remember { mutableStateOf("") }
+ 
++    //Errores
++    var nameError by remember { mutableStateOf<String?>(null) }
++    var emailError by remember { mutableStateOf<String?>(null) }
++    var passError by remember { mutableStateOf<String?>(null) }
++    var confirmError by remember { mutableStateOf<String?>(null) }
++
++    fun validateAndRegister() {
++        nameError = null; emailError = null; passError = null; confirmError = null
++        var isValid = true
++
++        if (name.isBlank()) { nameError = "Por favor, ingrese un nombre"; isValid = false }
++        if (email.isBlank()) { emailError = "El correo no puede estar vació"; isValid = false }
++        if (password.isBlank()) { passError = "Escriba su contraseña"; isValid = false }
++        if (isValid && password != confirmPass) { confirmError = "Las contraseñas no coinciden"; isValid = false }
++        if (isValid) onRegister(name, email, password)
++    }
++
+     KikiBackground {
+         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+             GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
+                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
+-                    Icon(Icons.Default.ArrowBack, contentDescription = "Volver", tint = TextGray, modifier = Modifier.clickable { onBackToLogin() })
++                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver", tint = TextGray, modifier = Modifier.clickable { onBackToLogin() })
+                 }
+                 Text("Crea tu cuenta ✨", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = PurplePrimary)
+ 
+-                KikiInput(value = name, onValueChange = { name = it }, label = "Nombre")
+-                KikiInput(value = email, onValueChange = { email = it }, label = "Correo")
+-                KikiInput(value = password, onValueChange = { password = it }, label = "Contraseña", visualTransformation = PasswordVisualTransformation())
+-                KikiInput(value = confirmPass, onValueChange = { confirmPass = it }, label = "Confirmar", visualTransformation = PasswordVisualTransformation())
++                KikiInput(value = name, onValueChange = { name = it; nameError = null }, label = "Nombre", isError = nameError != null, errorMessage = nameError)
++                KikiInput(value = email, onValueChange = { email = it; emailError = null }, label = "Correo", isError = emailError != null, errorMessage = emailError)
++                KikiInput(value = password, onValueChange = { password = it; passError = null }, label = "Contraseña", visualTransformation = PasswordVisualTransformation(), isError = passError != null, errorMessage = passError)
++                KikiInput(value = confirmPass, onValueChange = { confirmPass = it; confirmError = null }, label = "Confirmar Contraseña", visualTransformation = PasswordVisualTransformation(), isError = confirmError != null, errorMessage = confirmError)
+ 
+                 Spacer(modifier = Modifier.height(16.dp))
+-                KikiGradientButton(text = "Crear Cuenta", onClick = { onRegister(name) })
++                Row(
++                    verticalAlignment = Alignment.CenterVertically,
++                    horizontalArrangement = Arrangement.Center,
++                    modifier = Modifier.fillMaxWidth()
++                ) {
++                    Text("¿Ya tienes cuenta? ")
++                    Text(
++                        text = "Iniciar Sesión",
++                        color = PurplePrimary,
++                        fontWeight = FontWeight.Bold,
++                        modifier = Modifier.clickable { onBackToLogin() }
++                    )
++                }
++                KikiGradientButton(text = "Crear Cuenta", onClick = { validateAndRegister() })
+             }
+         }
+     }
+Index: app/src/main/java/com/example/kikifocus/ui/theme/screens/AvatarSelector.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/screens/AvatarSelector.kt b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Avatar.kt
+rename from app/src/main/java/com/example/kikifocus/ui/theme/screens/AvatarSelector.kt
+rename to app/src/main/java/com/example/kikifocus/ui/theme/screens/Avatar.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/screens/AvatarSelector.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Avatar.kt	(date 1769091745777)
+@@ -1,19 +1,36 @@
+ package com.example.kikifocus.ui.theme.screens
++
+ import android.widget.Toast
++import androidx.activity.compose.rememberLauncherForActivityResult
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.activity.result.launch
+ import androidx.compose.foundation.Image
+-import androidx.compose.foundation.background
+ import androidx.compose.foundation.border
+ import androidx.compose.foundation.clickable
+-import androidx.compose.foundation.layout.*
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.width
+ import androidx.compose.foundation.shape.CircleShape
+-import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.filled.AddAPhoto
+-import androidx.compose.material.icons.filled.Brush
+ import androidx.compose.material.icons.filled.Collections
+ import androidx.compose.material.icons.filled.Face
+-import androidx.compose.material3.*
+-import androidx.compose.runtime.*
++import androidx.compose.material3.Card
++import androidx.compose.material3.CardDefaults
++import androidx.compose.material3.Icon
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+@@ -26,157 +43,80 @@
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import com.example.kikifocus.R
+-import com.example.kikifocus.ui.theme.*
++import com.example.kikifocus.ui.theme.PurplePrimary
+ import com.example.kikifocus.ui.theme.components.GlassCard
+ import com.example.kikifocus.ui.theme.components.KikiBackground
+ import com.example.kikifocus.ui.theme.components.KikiGradientButton
+ 
+ //OPCIONES
+-
+ @Composable
+ fun AvatarOptionsScreen(
+-    onOptionSelected: (String) -> Unit
++    onOptionSelected: (String) -> Unit,
++    onUserImageSelected: (Any) -> Unit
+ ) {
+     val context = LocalContext.current
++    val galleryLauncher = rememberLauncherForActivityResult(
++        contract = ActivityResultContracts.GetContent()
++    ) { uri ->
++        uri?.let {
++            onUserImageSelected(it)
++            Toast.makeText(context, "¡Imagen seleccionada con éxito! ✨", Toast.LENGTH_SHORT).show()
++        }
++    }
++        val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap -> bitmap?.let { onUserImageSelected(it) } }
+ 
+     KikiBackground {
+         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+             GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
+-                Text(
+-                    "Tu identidad ✨",
+-                    fontSize = 28.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    color = PurplePrimary,
+-                    modifier = Modifier.align(Alignment.CenterHorizontally)
+-                )
+-                Text(
+-                    "Elige cómo quieres que te vean",
+-                    color = TextGray,
+-                    fontSize = 14.sp,
+-                    modifier = Modifier.align(Alignment.CenterHorizontally)
+-                )
+-
++                Text("Tu identidad ✨", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = PurplePrimary)
+                 Spacer(modifier = Modifier.height(24.dp))
+ 
+-                // Lista de opciones
+-                AvatarOptionItem("Usar Cámara", Icons.Default.AddAPhoto) {
+-                    // Aquí iría la lógica de cámara real. Por ahora un aviso.
+-                    Toast.makeText(context, "Próximamente: Cámara", Toast.LENGTH_SHORT).show()
+-                }
+-
+-                AvatarOptionItem("Elegir de Galería", Icons.Default.Collections) {
+-                    Toast.makeText(context, "Próximamente: Galería", Toast.LENGTH_SHORT).show()
+-                }
+-
+-                // Esta opción lleva a la galería de tus dibujos
+-                AvatarOptionItem("Elegir Avatar Kiki", Icons.Default.Face) {
+-                    onOptionSelected("gallery")
+-                }
+-
+-                AvatarOptionItem("Crear Avatar", Icons.Default.Brush) {
+-                    Toast.makeText(context, "Próximamente: Editor", Toast.LENGTH_SHORT).show()
+-                }
++                AvatarOptionItem("Usar Cámara", Icons.Default.AddAPhoto) { cameraLauncher.launch() }
++                AvatarOptionItem("Galería", Icons.Default.Collections) { galleryLauncher.launch("image/*") }
++                AvatarOptionItem("Avatar Kiki", Icons.Default.Face) { onOptionSelected("gallery") }
+             }
+         }
+     }
+ }
+ 
+-@Composable
+-fun AvatarOptionItem(text: String, icon: ImageVector, onClick: () -> Unit) {
+-    Card(
+-        modifier = Modifier
+-            .fillMaxWidth()
+-            .padding(vertical = 6.dp)
+-            .clickable { onClick() },
+-        shape = RoundedCornerShape(16.dp),
+-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.6f))
+-    ) {
+-        Row(
+-            modifier = Modifier.padding(16.dp),
+-            verticalAlignment = Alignment.CenterVertically
+-        ) {
+-            Box(
+-                modifier = Modifier
+-                    .size(40.dp)
+-                    .background(Pink100, CircleShape),
+-                contentAlignment = Alignment.Center
+-            ) {
+-                Icon(icon, contentDescription = null, tint = PurplePrimary)
+-            }
+-            Spacer(modifier = Modifier.width(16.dp))
+-            Text(text, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = Color.Black)
+-        }
+-    }
+-}
+-
+-// 2. PANTALLA DE GALERÍA (Tus Dibujos)
+-
++//AVATARES HECHOS
+ @Composable
+ fun AvatarGalleryScreen(onAvatarSelected: (Int) -> Unit) {
+-    // IMPORTANTE: Aquí pones los IDs de tus dibujos que pegaste en 'drawable'
+-    // Ejemplo: R.drawable.tu_nombre_de_archivo
+     val myAvatars = listOf(
+-        R.drawable.kiki_avatar_1,
+-        R.drawable.kiki_avatar_2,
+-        R.drawable.kiki_avatar_3,
+-        // Agrega todos los que quieras aquí...
+-        // Si no tienes imágenes aún, usa iconos de prueba de Android:
+-        R.drawable.ic_launcher_foreground
++        R.drawable.avatar_dahyun,
++        R.drawable.avatar_kiki,
++        R.drawable.avatar_pelusa,
++        R.drawable.ic_launcher_foreground //por si acaso
+     )
+-
+     var selected by remember { mutableStateOf<Int?>(null) }
+ 
+     KikiBackground {
+         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+             GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
+-                Text(
+-                    "Colección Kiki 🎨",
+-                    fontSize = 24.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    color = PurplePrimary,
+-                    modifier = Modifier.align(Alignment.CenterHorizontally)
+-                )
+-
++                Text("Colección Kiki 🎨", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = PurplePrimary)
+                 Spacer(modifier = Modifier.height(24.dp))
+ 
+-                // Grid de Imágenes
+-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+-                    val rows = myAvatars.chunked(3) // 3 por fila
+-                    rows.forEach { rowAvatars ->
+-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+-                            rowAvatars.forEach { avatarResId ->
+-                                val isSelected = selected == avatarResId
+-                                Box(
+-                                    modifier = Modifier
+-                                        .size(80.dp)
+-                                        .clip(CircleShape)
+-                                        .border(
+-                                            width = if (isSelected) 3.dp else 0.dp,
+-                                            color = if (isSelected) PurplePrimary else Color.Transparent,
+-                                            shape = CircleShape
+-                                        )
+-                                        .clickable { selected = avatarResId },
+-                                    contentAlignment = Alignment.Center
+-                                ) {
+-                                    Image(
+-                                        painter = painterResource(id = avatarResId),
+-                                        contentDescription = "Avatar",
+-                                        contentScale = ContentScale.Crop,
+-                                        modifier = Modifier.fillMaxSize()
+-                                    )
+-                                }
+-                            }
+-                        }
+-                    }
+-                }
+-
+-                Spacer(modifier = Modifier.height(32.dp))
+-
+-                KikiGradientButton(
+-                    text = "¡Listo, me encanta! ✨",
+-                    onClick = { selected?.let { onAvatarSelected(it) } }
+-                )
+-            }
++                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
++                    myAvatars.take(3).forEach { resId ->
++                        Box(modifier = Modifier.size(70.dp).clip(CircleShape).clickable { selected = resId }.border(if(selected==resId) 3.dp else 0.dp, PurplePrimary, CircleShape)) {
++                            Image(painterResource(resId), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
++                        }
++                    }
++                }
++                Spacer(modifier = Modifier.height(24.dp))
++                KikiGradientButton(text = "¡Listo!", onClick = { selected?.let { onAvatarSelected(it) } })
++            }
++        }
++    }
++}
++
++@Composable
++fun AvatarOptionItem(text: String, icon: ImageVector, onClick: () -> Unit) {
++    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).clickable { onClick() }, colors = CardDefaults.cardColors(Color.White.copy(0.6f))) {
++        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
++            Icon(icon, null, tint = PurplePrimary)
++            Spacer(modifier = Modifier.width(16.dp))
++            Text(text)
+         }
+     }
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/ui/theme/screens/Login.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme.screens\r\n\r\nimport android.util.Patterns\r\nimport androidx.compose.foundation.clickable\r\nimport androidx.compose.foundation.layout.Box\r\nimport androidx.compose.foundation.layout.Column\r\nimport androidx.compose.foundation.layout.Row\r\nimport androidx.compose.foundation.layout.Spacer\r\nimport androidx.compose.foundation.layout.fillMaxSize\r\nimport androidx.compose.foundation.layout.fillMaxWidth\r\nimport androidx.compose.foundation.layout.height\r\nimport androidx.compose.foundation.layout.padding\r\nimport androidx.compose.material3.Text\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.runtime.getValue\r\nimport androidx.compose.runtime.mutableStateOf\r\nimport androidx.compose.runtime.remember\r\nimport androidx.compose.runtime.setValue\r\nimport androidx.compose.ui.Alignment\r\nimport androidx.compose.ui.Modifier\r\nimport androidx.compose.ui.draw.alpha\r\nimport androidx.compose.ui.text.font.FontWeight\r\nimport androidx.compose.ui.text.input.PasswordVisualTransformation\r\nimport androidx.compose.ui.unit.dp\r\nimport androidx.compose.ui.unit.sp\r\nimport com.example.kikifocus.ui.theme.PurplePrimary\r\nimport com.example.kikifocus.ui.theme.TextGray\r\nimport com.example.kikifocus.ui.theme.components.GlassCard\r\nimport com.example.kikifocus.ui.theme.components.KikiBackground\r\nimport com.example.kikifocus.ui.theme.components.KikiGradientButton\r\nimport com.example.kikifocus.ui.theme.components.KikiInput\r\n\r\n@Composable\r\nfun LoginScreen(onLogin: (String) -> Unit, onRegisterClick: () -> Unit) {\r\n    var email by remember { mutableStateOf(\"\") }\r\n    var password by remember { mutableStateOf(\"\") }\r\n    var emailError by remember { mutableStateOf(false) }\r\n    var passwordError by remember { mutableStateOf(false) }\r\n\r\n    fun validateAndLogin() {\r\n        emailError = !Patterns.EMAIL_ADDRESS.matcher(email).matches()\r\n        passwordError = password.length < 6\r\n        if (!emailError && !passwordError) onLogin(email)\r\n    }\r\n\r\n    KikiBackground {\r\n\r\n        Text(\"✨\", fontSize = 45.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 60.dp, start = 30.dp).alpha(0.6f))\r\n        Text(\"\uD83C\uDF19\", fontSize = 35.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 120.dp, end = 30.dp).alpha(0.6f))\r\n\r\n        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {\r\n            GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {\r\n                Column(horizontalAlignment = Alignment.CenterHorizontally) {\r\n                    Text(\"Kiki Focus\", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = PurplePrimary)\r\n                    Text(\"Tu espacio seguro de estudio ✨\", color = TextGray, fontSize = 14.sp)\r\n                }\r\n                Spacer(modifier = Modifier.height(8.dp))\r\n\r\n                KikiInput(value = email, onValueChange = { email = it; emailError = false }, label = \"Correo electrónico\")\r\n                KikiInput(value = password, onValueChange = { password = it; passwordError = false }, label = \"Contraseña\", visualTransformation = PasswordVisualTransformation())\r\n\r\n                Spacer(modifier = Modifier.height(16.dp))\r\n                KikiGradientButton(text = \"Ingresar\", onClick = { validateAndLogin() })\r\n\r\n                Row(verticalAlignment = Alignment.CenterVertically) {\r\n                    Text(\"¿No tienes cuenta? \", fontSize = 14.sp, color = TextGray)\r\n                    Text(\"Regístrate aquí\", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = PurplePrimary, modifier = Modifier.clickable { onRegisterClick() })\r\n                }\r\n            }\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/screens/Login.kt b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Login.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/screens/Login.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/screens/Login.kt	(date 1769091745801)
+@@ -2,20 +2,9 @@
+ 
+ import android.util.Patterns
+ import androidx.compose.foundation.clickable
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.*
+ import androidx.compose.material3.Text
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateOf
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
++import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
+@@ -25,42 +14,55 @@
+ import androidx.compose.ui.unit.sp
+ import com.example.kikifocus.ui.theme.PurplePrimary
+ import com.example.kikifocus.ui.theme.TextGray
+-import com.example.kikifocus.ui.theme.components.GlassCard
+-import com.example.kikifocus.ui.theme.components.KikiBackground
+-import com.example.kikifocus.ui.theme.components.KikiGradientButton
+-import com.example.kikifocus.ui.theme.components.KikiInput
+-
++import com.example.kikifocus.ui.theme.components.*
+ @Composable
+-fun LoginScreen(onLogin: (String) -> Unit, onRegisterClick: () -> Unit) {
++fun LoginScreen(onLogin: (String, String) -> Unit, onRegisterClick: () -> Unit) {
+     var email by remember { mutableStateOf("") }
+     var password by remember { mutableStateOf("") }
+-    var emailError by remember { mutableStateOf(false) }
+-    var passwordError by remember { mutableStateOf(false) }
++    var emailError by remember { mutableStateOf<String?>(null) }
++    var passwordError by remember { mutableStateOf<String?>(null) }
+ 
+     fun validateAndLogin() {
+-        emailError = !Patterns.EMAIL_ADDRESS.matcher(email).matches()
+-        passwordError = password.length < 6
+-        if (!emailError && !passwordError) onLogin(email)
++        emailError = null; passwordError = null
++        var isValid = true
++        if (email.isBlank()) { emailError = "Campo obligatorio"; isValid = false }
++        else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { emailError = "Correo no válido"; isValid = false }
++        if (password.isBlank()) { passwordError = "Campo obligatorio"; isValid = false }
++        if (isValid) onLogin(email, password)
+     }
+ 
+     KikiBackground {
+-
+-        Text("✨", fontSize = 45.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 60.dp, start = 30.dp).alpha(0.6f))
+-        Text("🌙", fontSize = 35.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 120.dp, end = 30.dp).alpha(0.6f))
++        Text("✨", fontSize = 50.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 50.dp, start = 30.dp).alpha(0.8f))
++        Text("🌙", fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 40.dp, end = 30.dp).alpha(0.8f))
+ 
+         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+             GlassCard(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
+-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+-                    Text("Kiki Focus", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = PurplePrimary)
+-                    Text("Tu espacio seguro de estudio ✨", color = TextGray, fontSize = 14.sp)
+-                }
+-                Spacer(modifier = Modifier.height(8.dp))
++
++                Text("Kiki Focus", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = PurplePrimary)
++                Text("Tu espacio seguro de concentración ✨", color = TextGray, fontSize = 14.sp)
++                Spacer(modifier = Modifier.height(32.dp))
+ 
+-                KikiInput(value = email, onValueChange = { email = it; emailError = false }, label = "Correo electrónico")
+-                KikiInput(value = password, onValueChange = { password = it; passwordError = false }, label = "Contraseña", visualTransformation = PasswordVisualTransformation())
+-
++                KikiInput(
++                    value = email,
++                    onValueChange = { email = it; emailError = null },
++                    label = "Correo electrónico",
++                    isError = emailError != null,
++                    errorMessage = emailError
++                )
+                 Spacer(modifier = Modifier.height(16.dp))
++
++                KikiInput(
++                    value = password,
++                    onValueChange = { password = it; passwordError = null },
++                    label = "Contraseña",
++                    visualTransformation = PasswordVisualTransformation(),
++                    isError = passwordError != null,
++                    errorMessage = passwordError
++                )
++                Spacer(modifier = Modifier.height(32.dp))
++
+                 KikiGradientButton(text = "Ingresar", onClick = { validateAndLogin() })
++                Spacer(modifier = Modifier.height(16.dp))
+ 
+                 Row(verticalAlignment = Alignment.CenterVertically) {
+                     Text("¿No tienes cuenta? ", fontSize = 14.sp, color = TextGray)
+Index: .idea/gradle.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"GradleSettings\">\r\n    <option name=\"linkedExternalProjectsSettings\">\r\n      <GradleProjectSettings>\r\n        <option name=\"testRunner\" value=\"CHOOSE_PER_TEST\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"gradleJvm\" value=\"#GRADLE_LOCAL_JAVA_HOME\" />\r\n        <option name=\"modules\">\r\n          <set>\r\n            <option value=\"$PROJECT_DIR$\" />\r\n            <option value=\"$PROJECT_DIR$/app\" />\r\n          </set>\r\n        </option>\r\n      </GradleProjectSettings>\r\n    </option>\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/gradle.xml b/.idea/gradle.xml
+--- a/.idea/gradle.xml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/.idea/gradle.xml	(date 1769041538360)
+@@ -1,5 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
++  <component name="GradleMigrationSettings" migrationVersion="1" />
+   <component name="GradleSettings">
+     <option name="linkedExternalProjectsSettings">
+       <GradleProjectSettings>
+Index: app/src/main/java/com/example/kikifocus/utils/AppViewModel.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/utils/AppViewModel.kt b/app/src/main/java/com/example/kikifocus/utils/AppViewModel.kt
+new file mode 100644
+--- /dev/null	(date 1769066337979)
++++ b/app/src/main/java/com/example/kikifocus/utils/AppViewModel.kt	(date 1769066337979)
+@@ -0,0 +1,26 @@
++package com.example.kikifocus.utils
++
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.setValue
++import androidx.lifecycle.ViewModel
++import androidx.lifecycle.viewModelScope
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.launch
++
++class AppViewModel : ViewModel() {
++    var isLoading by mutableStateOf(false)
++        private set
++    fun showLoading(block: () -> Unit) {
++        isLoading = true
++        viewModelScope.launch {
++            delay(3000)
++            block()
++
++        }
++    }
++    fun stopLoading() {
++        isLoading = false
++    }
++}
++
+Index: gradle/libs.versions.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>[versions]\r\nagp = \"8.13.2\"\r\nkotlin = \"2.0.21\"\r\ncoreKtx = \"1.17.0\"\r\njunit = \"4.13.2\"\r\njunitVersion = \"1.3.0\"\r\nespressoCore = \"3.7.0\"\r\nlifecycleRuntimeKtx = \"2.10.0\"\r\nactivityCompose = \"1.12.2\"\r\ncomposeBom = \"2024.09.00\"\r\n\r\n[libraries]\r\nandroidx-core-ktx = { group = \"androidx.core\", name = \"core-ktx\", version.ref = \"coreKtx\" }\r\njunit = { group = \"junit\", name = \"junit\", version.ref = \"junit\" }\r\nandroidx-junit = { group = \"androidx.test.ext\", name = \"junit\", version.ref = \"junitVersion\" }\r\nandroidx-espresso-core = { group = \"androidx.test.espresso\", name = \"espresso-core\", version.ref = \"espressoCore\" }\r\nandroidx-lifecycle-runtime-ktx = { group = \"androidx.lifecycle\", name = \"lifecycle-runtime-ktx\", version.ref = \"lifecycleRuntimeKtx\" }\r\nandroidx-activity-compose = { group = \"androidx.activity\", name = \"activity-compose\", version.ref = \"activityCompose\" }\r\nandroidx-compose-bom = { group = \"androidx.compose\", name = \"compose-bom\", version.ref = \"composeBom\" }\r\nandroidx-compose-ui = { group = \"androidx.compose.ui\", name = \"ui\" }\r\nandroidx-compose-ui-graphics = { group = \"androidx.compose.ui\", name = \"ui-graphics\" }\r\nandroidx-compose-ui-tooling = { group = \"androidx.compose.ui\", name = \"ui-tooling\" }\r\nandroidx-compose-ui-tooling-preview = { group = \"androidx.compose.ui\", name = \"ui-tooling-preview\" }\r\nandroidx-compose-ui-test-manifest = { group = \"androidx.compose.ui\", name = \"ui-test-manifest\" }\r\nandroidx-compose-ui-test-junit4 = { group = \"androidx.compose.ui\", name = \"ui-test-junit4\" }\r\nandroidx-compose-material3 = { group = \"androidx.compose.material3\", name = \"material3\" }\r\n\r\n[plugins]\r\nandroid-application = { id = \"com.android.application\", version.ref = \"agp\" }\r\nkotlin-android = { id = \"org.jetbrains.kotlin.android\", version.ref = \"kotlin\" }\r\nkotlin-compose = { id = \"org.jetbrains.kotlin.plugin.compose\", version.ref = \"kotlin\" }\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+--- a/gradle/libs.versions.toml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/gradle/libs.versions.toml	(date 1768973439862)
+@@ -8,6 +8,8 @@
+ lifecycleRuntimeKtx = "2.10.0"
+ activityCompose = "1.12.2"
+ composeBom = "2024.09.00"
++googleGmsGoogleServices = "4.4.4"
++firebaseAuth = "24.0.1"
+ 
+ [libraries]
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+@@ -24,9 +26,11 @@
+ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+ androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+ androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
++firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
+ 
+ [plugins]
+ android-application = { id = "com.android.application", version.ref = "agp" }
+ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
++google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+ 
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ExternalStorageConfigurationManager\" enabled=\"true\" />\r\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_21\" default=\"true\" project-jdk-name=\"jbr-21\" project-jdk-type=\"JavaSDK\" />\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/.idea/misc.xml	(date 1769091137294)
+@@ -1,5 +1,9 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="ExternalStorageConfigurationManager" enabled="true" />
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="jbr-21" project-jdk-type="JavaSDK" />
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="jbr-21" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/build/classes" />
++  </component>
++  <component name="ProjectType">
++    <option name="id" value="Android" />
++  </component>
+ </project>
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/ui/theme/components/KikiDesign.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme.components\r\n\r\nimport androidx.compose.foundation.BorderStroke\r\nimport androidx.compose.foundation.background\r\nimport androidx.compose.foundation.isSystemInDarkTheme\r\nimport androidx.compose.foundation.layout.Arrangement\r\nimport androidx.compose.foundation.layout.Box\r\nimport androidx.compose.foundation.layout.BoxScope\r\nimport androidx.compose.foundation.layout.Column\r\nimport androidx.compose.foundation.layout.ColumnScope\r\nimport androidx.compose.foundation.layout.PaddingValues\r\nimport androidx.compose.foundation.layout.Spacer\r\nimport androidx.compose.foundation.layout.fillMaxSize\r\nimport androidx.compose.foundation.layout.fillMaxWidth\r\nimport androidx.compose.foundation.layout.height\r\nimport androidx.compose.foundation.layout.padding\r\nimport androidx.compose.foundation.layout.size\r\nimport androidx.compose.foundation.shape.CircleShape\r\nimport androidx.compose.foundation.shape.RoundedCornerShape\r\nimport androidx.compose.material3.Button\r\nimport androidx.compose.material3.ButtonDefaults\r\nimport androidx.compose.material3.Card\r\nimport androidx.compose.material3.CardDefaults\r\nimport androidx.compose.material3.OutlinedTextField\r\nimport androidx.compose.material3.OutlinedTextFieldDefaults\r\nimport androidx.compose.material3.Text\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.ui.Alignment\r\nimport androidx.compose.ui.Modifier\r\nimport androidx.compose.ui.draw.shadow\r\nimport androidx.compose.ui.graphics.Color\r\nimport androidx.compose.ui.text.font.FontWeight\r\nimport androidx.compose.ui.text.input.VisualTransformation\r\nimport androidx.compose.ui.unit.dp\r\nimport androidx.compose.ui.unit.sp\r\nimport com.example.kikifocus.ui.theme.GlassWhite\r\nimport com.example.kikifocus.ui.theme.KikiBackgroundGradient\r\nimport com.example.kikifocus.ui.theme.KikiButtonGradient\r\nimport com.example.kikifocus.ui.theme.KikiDarkGradientBrush\r\nimport com.example.kikifocus.ui.theme.PurpleLightBorder\r\nimport com.example.kikifocus.ui.theme.PurplePrimary\r\nimport com.example.kikifocus.ui.theme.TextGray\r\n\r\n@Composable\r\nfun KikiBackground(content: @Composable BoxScope.() -> Unit) {\r\n    val isDark = isSystemInDarkTheme()\r\n    val backgroundBrush = if (isDark) KikiDarkGradientBrush else KikiBackgroundGradient\r\n\r\n    Box(\r\n        modifier = Modifier\r\n            .fillMaxSize()\r\n            .background(backgroundBrush),\r\n        content = content\r\n    )\r\n}\r\n@Composable\r\nfun GlassCard(\r\n    modifier: Modifier = Modifier,\r\n    content: @Composable ColumnScope.() -> Unit\r\n) {\r\n    Card(\r\n        modifier = modifier.shadow(elevation = 10.dp, shape = RoundedCornerShape(24.dp)),\r\n        shape = RoundedCornerShape(24.dp),\r\n        colors = CardDefaults.cardColors(containerColor = GlassWhite),\r\n        border = BorderStroke(1.dp, Color.White)\r\n    ) {\r\n        Column(\r\n            modifier = Modifier.padding(32.dp),\r\n            horizontalAlignment = Alignment.CenterHorizontally,\r\n            verticalArrangement = Arrangement.spacedBy(16.dp),\r\n            content = content\r\n        )\r\n    }\r\n}\r\n@Composable\r\nfun KikiInput(\r\n    value: String,\r\n    onValueChange: (String) -> Unit,\r\n    label: String,\r\n    modifier: Modifier = Modifier,\r\n    visualTransformation: VisualTransformation = VisualTransformation.None\r\n) {\r\n    Column(modifier = modifier.fillMaxWidth()) {\r\n        Text(\r\n            text = label,\r\n            fontSize = 14.sp,\r\n            color = Color.DarkGray,\r\n            modifier = Modifier.padding(bottom = 4.dp, start = 4.dp)\r\n        )\r\n        OutlinedTextField(\r\n            value = value,\r\n            onValueChange = onValueChange,\r\n            shape = RoundedCornerShape(12.dp),\r\n            visualTransformation = visualTransformation,\r\n            colors = OutlinedTextFieldDefaults.colors(\r\n                focusedContainerColor = Color.White.copy(alpha = 0.5f),\r\n                unfocusedContainerColor = Color.White.copy(alpha = 0.5f),\r\n                focusedBorderColor = PurplePrimary,\r\n                unfocusedBorderColor = PurpleLightBorder,\r\n                cursorColor = PurplePrimary\r\n            ),\r\n            modifier = Modifier.fillMaxWidth()\r\n        )\r\n    }\r\n}\r\n@Composable\r\nfun KikiGradientButton(\r\n    text: String,\r\n    onClick: () -> Unit,\r\n    modifier: Modifier = Modifier\r\n) {\r\n    Button(\r\n        onClick = onClick,\r\n        modifier = modifier.fillMaxWidth().height(50.dp),\r\n        shape = RoundedCornerShape(12.dp),\r\n        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),\r\n        contentPadding = PaddingValues()\r\n    ) {\r\n        Box(\r\n            modifier = Modifier\r\n                .fillMaxSize()\r\n                .background(KikiButtonGradient),\r\n            contentAlignment = Alignment.Center\r\n        ) {\r\n            Text(text, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)\r\n        }\r\n    }\r\n}\r\n@Composable\r\nfun PastelStatCard(\r\n    emoji: String,\r\n    value: String,\r\n    label: String,\r\n    backgroundColor: Color,\r\n    iconColor: Color,\r\n    modifier: Modifier = Modifier\r\n) {\r\n    Card(\r\n        modifier = modifier.shadow(elevation = 2.dp, shape = RoundedCornerShape(20.dp)),\r\n        shape = RoundedCornerShape(20.dp),\r\n        colors = CardDefaults.cardColors(containerColor = backgroundColor)\r\n    ) {\r\n        Column(\r\n            modifier = Modifier.padding(16.dp),\r\n            verticalArrangement = Arrangement.SpaceBetween\r\n        ) {\r\n\r\n            Box(\r\n                modifier = Modifier\r\n                    .size(36.dp)\r\n                    .background(iconColor.copy(alpha = 0.2f), CircleShape),\r\n                contentAlignment = Alignment.Center\r\n            ) {\r\n                Text(emoji, fontSize = 18.sp)\r\n            }\r\n            Spacer(modifier = Modifier.height(12.dp))\r\n\r\n            Column {\r\n                Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.Black)\r\n                Text(label, fontSize = 12.sp, color = TextGray)\r\n            }\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/components/KikiDesign.kt b/app/src/main/java/com/example/kikifocus/ui/theme/components/KikiDesign.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/components/KikiDesign.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/components/KikiDesign.kt	(date 1769038784296)
+@@ -3,63 +3,33 @@
+ import androidx.compose.foundation.BorderStroke
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.isSystemInDarkTheme
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.BoxScope
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.ColumnScope
+-import androidx.compose.foundation.layout.PaddingValues
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.*
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+-import androidx.compose.material3.Button
+-import androidx.compose.material3.ButtonDefaults
+-import androidx.compose.material3.Card
+-import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.OutlinedTextField
+-import androidx.compose.material3.OutlinedTextFieldDefaults
+-import androidx.compose.material3.Text
++import androidx.compose.material3.*
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.shadow
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.text.font.FontWeight
+-import androidx.compose.ui.text.input.VisualTransformation
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+-import com.example.kikifocus.ui.theme.GlassWhite
+-import com.example.kikifocus.ui.theme.KikiBackgroundGradient
+-import com.example.kikifocus.ui.theme.KikiButtonGradient
+-import com.example.kikifocus.ui.theme.KikiDarkGradientBrush
+-import com.example.kikifocus.ui.theme.PurpleLightBorder
+-import com.example.kikifocus.ui.theme.PurplePrimary
+-import com.example.kikifocus.ui.theme.TextGray
++import com.example.kikifocus.ui.theme.*
+ 
++//FONDO
+ @Composable
+ fun KikiBackground(content: @Composable BoxScope.() -> Unit) {
+     val isDark = isSystemInDarkTheme()
+-    val backgroundBrush = if (isDark) KikiDarkGradientBrush else KikiBackgroundGradient
+-
+-    Box(
+-        modifier = Modifier
+-            .fillMaxSize()
+-            .background(backgroundBrush),
+-        content = content
+-    )
++    val brush = if (isDark) KikiDarkGradientBrush else KikiBackgroundGradient
++    Box(modifier = Modifier.fillMaxSize().background(brush), content = content)
+ }
++
++//TARJETA CRISTAL
+ @Composable
+-fun GlassCard(
+-    modifier: Modifier = Modifier,
+-    content: @Composable ColumnScope.() -> Unit
+-) {
++fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+     Card(
+-        modifier = modifier.shadow(elevation = 10.dp, shape = RoundedCornerShape(24.dp)),
++        modifier = modifier.shadow(10.dp, RoundedCornerShape(24.dp)),
+         shape = RoundedCornerShape(24.dp),
+         colors = CardDefaults.cardColors(containerColor = GlassWhite),
+         border = BorderStroke(1.dp, Color.White)
+@@ -67,94 +37,68 @@
+         Column(
+             modifier = Modifier.padding(32.dp),
+             horizontalAlignment = Alignment.CenterHorizontally,
+-            verticalArrangement = Arrangement.spacedBy(16.dp),
+             content = content
+         )
+     }
+ }
++
++//INPUT
+ @Composable
+ fun KikiInput(
+-    value: String,
+-    onValueChange: (String) -> Unit,
+-    label: String,
+-    modifier: Modifier = Modifier,
+-    visualTransformation: VisualTransformation = VisualTransformation.None
++    value: String, onValueChange: (String) -> Unit, label: String,
++    modifier: Modifier = Modifier, isError: Boolean = false, errorMessage: String? = null,
++    visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None
+ ) {
+     Column(modifier = modifier.fillMaxWidth()) {
+-        Text(
+-            text = label,
+-            fontSize = 14.sp,
+-            color = Color.DarkGray,
+-            modifier = Modifier.padding(bottom = 4.dp, start = 4.dp)
+-        )
++        Text(label, fontSize = 14.sp, color = if (isError) Color.Red else Color.DarkGray, modifier = Modifier.padding(bottom = 4.dp, start = 4.dp))
+         OutlinedTextField(
+-            value = value,
+-            onValueChange = onValueChange,
++            value = value, onValueChange = onValueChange,
+             shape = RoundedCornerShape(12.dp),
+             visualTransformation = visualTransformation,
++            isError = isError,
+             colors = OutlinedTextFieldDefaults.colors(
+-                focusedContainerColor = Color.White.copy(alpha = 0.5f),
+-                unfocusedContainerColor = Color.White.copy(alpha = 0.5f),
++                focusedContainerColor = Color.White.copy(0.5f),
++                unfocusedContainerColor = Color.White.copy(0.5f),
+                 focusedBorderColor = PurplePrimary,
+                 unfocusedBorderColor = PurpleLightBorder,
++                errorBorderColor = Color.Red,
++                errorContainerColor = Color(0xFFFEF2F2),
+                 cursorColor = PurplePrimary
+             ),
+             modifier = Modifier.fillMaxWidth()
+         )
++        if (isError && errorMessage != null) {
++            Text(errorMessage, color = Color.Red, fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 2.dp))
++        }
+     }
+ }
++
+ @Composable
+-fun KikiGradientButton(
+-    text: String,
+-    onClick: () -> Unit,
+-    modifier: Modifier = Modifier
+-) {
++fun KikiGradientButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+     Button(
+-        onClick = onClick,
+-        modifier = modifier.fillMaxWidth().height(50.dp),
+-        shape = RoundedCornerShape(12.dp),
+-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
++        onClick = onClick, modifier = modifier.fillMaxWidth().height(50.dp),
++        shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(Color.Transparent),
+         contentPadding = PaddingValues()
+     ) {
+-        Box(
+-            modifier = Modifier
+-                .fillMaxSize()
+-                .background(KikiButtonGradient),
+-            contentAlignment = Alignment.Center
+-        ) {
++        Box(modifier = Modifier.fillMaxSize().background(KikiButtonGradient), contentAlignment = Alignment.Center) {
+             Text(text, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+         }
+     }
+ }
++
++//TARJETA ESTADÍSTICAS
+ @Composable
+-fun PastelStatCard(
+-    emoji: String,
+-    value: String,
+-    label: String,
+-    backgroundColor: Color,
+-    iconColor: Color,
+-    modifier: Modifier = Modifier
+-) {
++fun PastelStatCard(emoji: String, value: String, label: String, backgroundColor: Color, iconColor: Color, modifier: Modifier = Modifier) {
+     Card(
+-        modifier = modifier.shadow(elevation = 2.dp, shape = RoundedCornerShape(20.dp)),
++        modifier = modifier.shadow(2.dp, RoundedCornerShape(20.dp)),
+         shape = RoundedCornerShape(20.dp),
+         colors = CardDefaults.cardColors(containerColor = backgroundColor)
+     ) {
+-        Column(
+-            modifier = Modifier.padding(16.dp),
+-            verticalArrangement = Arrangement.SpaceBetween
+-        ) {
+-
+-            Box(
+-                modifier = Modifier
+-                    .size(36.dp)
+-                    .background(iconColor.copy(alpha = 0.2f), CircleShape),
+-                contentAlignment = Alignment.Center
+-            ) {
++        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
++            Box(modifier = Modifier.size(36.dp).background(iconColor.copy(0.2f), CircleShape), contentAlignment = Alignment.Center) {
+                 Text(emoji, fontSize = 18.sp)
+             }
+             Spacer(modifier = Modifier.height(12.dp))
+-
+             Column {
+                 Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                 Text(label, fontSize = 12.sp, color = TextGray)
+Index: app/src/main/java/com/example/kikifocus/ui/theme/screens/KikiLoading.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/screens/KikiLoading.kt b/app/src/main/java/com/example/kikifocus/ui/theme/screens/KikiLoading.kt
+new file mode 100644
+--- /dev/null	(date 1769068888413)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/screens/KikiLoading.kt	(date 1769068888413)
+@@ -0,0 +1,65 @@
++package com.example.kikifocus.ui.theme.screens
++
++import android.os.Build.VERSION.SDK_INT
++import androidx.compose.foundation.background
++import androidx.compose.foundation.clickable
++import androidx.compose.foundation.layout.*
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.remember
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import coil.ImageLoader
++import coil.compose.AsyncImage
++import coil.decode.GifDecoder
++import coil.decode.ImageDecoderDecoder
++import coil.request.ImageRequest
++import coil.request.repeatCount
++import com.example.kikifocus.R
++import com.example.kikifocus.ui.theme.PurplePrimary
++
++@Composable
++fun KikiLoadingScreen() {
++    val context = LocalContext.current
++
++    val imageLoader = remember {
++        ImageLoader.Builder(context)
++            .components {
++                if (SDK_INT >= 28) {
++                    add(ImageDecoderDecoder.Factory())
++                } else {
++                    add(GifDecoder.Factory())
++                }
++            }
++            .build()
++    }
++
++    Box(
++        modifier = Modifier
++            .fillMaxSize()
++            .background(Color(0xFFE7DFDD))
++            .clickable(enabled = false) {},
++        contentAlignment = Alignment.Center
++    ) {
++        Column(horizontalAlignment = Alignment.CenterHorizontally) {
++
++            AsyncImage(
++                model = ImageRequest.Builder(LocalContext.current)
++                    .data(R.drawable.kiki_cargando)
++                    .repeatCount(0)
++                    .build(),
++                contentDescription = "Cargando",
++                imageLoader = imageLoader,
++                modifier = Modifier.size(200.dp)
++            )
++
++            Spacer(modifier = Modifier.height(16.dp))
++            Text("Cargando...", color = PurplePrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
++        }
++    }
++}
+\ No newline at end of file
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"VcsDirectoryMappings\">\r\n    <mapping directory=\"$PROJECT_DIR$\" vcs=\"Git\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+--- a/.idea/vcs.xml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/.idea/vcs.xml	(date 1769041036815)
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="VcsDirectoryMappings">
+-    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++    <mapping directory="" vcs="Git" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/KikiNavigation.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.lifecycle.viewmodel.compose.viewModel\r\nimport androidx.navigation.compose.NavHost\r\nimport androidx.navigation.compose.composable\r\nimport androidx.navigation.compose.rememberNavController\r\nimport com.example.kikifocus.ui.theme.screens.AvatarSelectorScreen\r\nimport com.example.kikifocus.ui.theme.screens.LoginScreen\r\nimport com.example.kikifocus.ui.theme.screens.MainScreen\r\nimport com.example.kikifocus.ui.theme.screens.RegisterScreen\r\n\r\n@Composable\r\nfun KikiApp() {\r\n    val navController = rememberNavController()\r\n    val viewModel: MainViewModel = viewModel()\r\n\r\n    NavHost(navController = navController, startDestination = \"login\") {\r\n\r\n        //LOGIN\r\n        composable(\"login\") {\r\n            LoginScreen(\r\n                onLogin = { email ->\r\n                    viewModel.login(email)\r\n                    navController.navigate(\"main\") { popUpTo(\"login\") { inclusive = true } }\r\n                },\r\n                onRegisterClick = {\r\n                    navController.navigate(\"register\")\r\n                }\r\n            )\r\n        }\r\n\r\n        //REGISTRO\r\n        composable(\"register\") {\r\n            RegisterScreen(\r\n                onRegister = { name ->\r\n                    viewModel.userName = name\r\n                    navController.navigate(\"avatar\")\r\n                },\r\n                onBackToLogin = {\r\n                    navController.popBackStack()\r\n                }\r\n            )\r\n        }\r\n\r\n        //AVATAR\r\n        composable(\"avatar\") {\r\n            AvatarSelectorScreen(\r\n                onAvatarSelected = { avatar ->\r\n                    viewModel.userAvatar = avatar\r\n                    navController.navigate(\"main\") { popUpTo(\"register\") { inclusive = true } }\r\n                }\r\n            )\r\n        }\r\n\r\n        //MAIN\r\n        composable(\"main\") {\r\n            MainScreen(\r\n                viewModel = viewModel,\r\n                onLogout = {\r\n                    navController.navigate(\"login\") { popUpTo(\"main\") { inclusive = true } }\r\n                }\r\n            )\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/KikiNavigation.kt b/app/src/main/java/com/example/kikifocus/KikiNavigation.kt
+--- a/app/src/main/java/com/example/kikifocus/KikiNavigation.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/KikiNavigation.kt	(date 1769071315685)
+@@ -1,63 +1,93 @@
+ package com.example.kikifocus
++
++import android.widget.Toast
+ import androidx.compose.runtime.Composable
++import androidx.compose.ui.platform.LocalContext
+ import androidx.lifecycle.viewmodel.compose.viewModel
+ import androidx.navigation.compose.NavHost
+ import androidx.navigation.compose.composable
+ import androidx.navigation.compose.rememberNavController
+-import com.example.kikifocus.ui.theme.screens.AvatarSelectorScreen
+ import com.example.kikifocus.ui.theme.screens.LoginScreen
+ import com.example.kikifocus.ui.theme.screens.MainScreen
+ import com.example.kikifocus.ui.theme.screens.RegisterScreen
++import com.example.kikifocus.utils.AppViewModel
++import com.google.firebase.Firebase
++import com.google.firebase.auth.auth
++import com.google.firebase.auth.userProfileChangeRequest
+ 
+ @Composable
+-fun KikiApp() {
++fun KikiApp(appViewModel: AppViewModel) {
+     val navController = rememberNavController()
+-    val viewModel: MainViewModel = viewModel()
+-
++    val context = LocalContext.current
+     NavHost(navController = navController, startDestination = "login") {
+-
+-        //LOGIN
+         composable("login") {
+             LoginScreen(
+-                onLogin = { email ->
+-                    viewModel.login(email)
+-                    navController.navigate("main") { popUpTo("login") { inclusive = true } }
++                onLogin = { email, password ->
++                    appViewModel.showLoading {
++                        val auth = Firebase.auth
++                        auth.signInWithEmailAndPassword(email, password)
++                            .addOnCompleteListener { task ->
++                                appViewModel.stopLoading()
++                                if (task.isSuccessful) {
++                                    navController.navigate("home") {
++                                        popUpTo("login") { inclusive = true }
++                                    }
++                                } else {
++                                    val exception = task.exception
++                                    val errorMessage = when {
++                                        exception?.message?.contains("user-not-found") == true ||
++                                                exception?.message?.contains("INVALID_LOGIN_CREDENTIALS") == true -> "El correo no está registrado o credenciales inválidas."
++
++                                        exception is com.google.firebase.auth.FirebaseAuthInvalidUserException -> "El correo no existe."
++                                        exception is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException -> "Contraseña incorrecta."
++                                        else -> "Error: ${exception?.localizedMessage}"
++                                    }
++                                    Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
++                                }
++                            }
++                    }
+                 },
+                 onRegisterClick = {
+                     navController.navigate("register")
+                 }
+             )
+         }
+-
+-        //REGISTRO
+         composable("register") {
+-            RegisterScreen(
+-                onRegister = { name ->
+-                    viewModel.userName = name
+-                    navController.navigate("avatar")
++            RegisterScreen (
++                onRegister = { name, email, password ->
++                    appViewModel.showLoading {
++                        val auth = Firebase.auth
++                        auth.createUserWithEmailAndPassword(email, password)
++                            .addOnSuccessListener { result ->
++                                val profileUpdates = userProfileChangeRequest { displayName = name }
++                                result.user?.updateProfile(profileUpdates)
++                                    ?.addOnCompleteListener {
++                                        appViewModel.stopLoading()
++                                        navController.navigate("home") {
++                                            popUpTo("login") { inclusive = true }
++                                        }
++                                    }
++                            }
++                            .addOnFailureListener { e ->
++                                appViewModel.stopLoading()
++                                Toast.makeText(context, "Error: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
++                            }
++                    }
+                 },
+                 onBackToLogin = {
+                     navController.popBackStack()
+                 }
+             )
+         }
+-
+-        //AVATAR
+-        composable("avatar") {
+-            AvatarSelectorScreen(
+-                onAvatarSelected = { avatar ->
+-                    viewModel.userAvatar = avatar
+-                    navController.navigate("main") { popUpTo("register") { inclusive = true } }
+-                }
+-            )
+-        }
+-
+-        //MAIN
+-        composable("main") {
++        composable("home") {
++            val mainViewModel: MainViewModel = viewModel()
+             MainScreen(
+-                viewModel = viewModel,
++                viewModel = mainViewModel,
+                 onLogout = {
+-                    navController.navigate("login") { popUpTo("main") { inclusive = true } }
++                    Firebase.auth.signOut()
++                    navController.navigate("login") {
++                        popUpTo("home") { inclusive = true }
++                    }
+                 }
+             )
+         }
+Index: .idea/dictionaries/project.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/dictionaries/project.xml b/.idea/dictionaries/project.xml
+new file mode 100644
+--- /dev/null	(date 1769049411619)
++++ b/.idea/dictionaries/project.xml	(date 1769049411619)
+@@ -0,0 +1,15 @@
++<component name="ProjectDictionaryState">
++  <dictionary name="project">
++    <words>
++      <w>colores</w>
++      <w>contraseña</w>
++      <w>hechos</w>
++      <w>identidad</w>
++      <w>opciones</w>
++      <w>principales</w>
++      <w>sesión</w>
++      <w>tarjeta</w>
++      <w>usar</w>
++    </words>
++  </dictionary>
++</component>
+\ No newline at end of file
+Index: build.gradle.kts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>// Top-level build file where you can add configuration options common to all sub-projects/modules.\r\nplugins {\r\n    alias(libs.plugins.android.application) apply false\r\n    alias(libs.plugins.kotlin.android) apply false\r\n    alias(libs.plugins.kotlin.compose) apply false\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/build.gradle.kts b/build.gradle.kts
+--- a/build.gradle.kts	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/build.gradle.kts	(date 1768973439927)
+@@ -3,4 +3,5 @@
+     alias(libs.plugins.android.application) apply false
+     alias(libs.plugins.kotlin.android) apply false
+     alias(libs.plugins.kotlin.compose) apply false
++    alias(libs.plugins.google.gms.google.services) apply false
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/utils/api/WeatherApi.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/utils/api/WeatherApi.kt b/app/src/main/java/com/example/kikifocus/utils/api/WeatherApi.kt
+new file mode 100644
+--- /dev/null	(date 1769071068485)
++++ b/app/src/main/java/com/example/kikifocus/utils/api/WeatherApi.kt	(date 1769071068485)
+@@ -0,0 +1,15 @@
++package com.example.kikifocus.utils.api
++
++import retrofit2.Call
++import retrofit2.http.GET
++import retrofit2.http.Query
++
++interface WeatherApi {
++    @GET("data/2.5/weather")
++    fun getWeather(
++        @Query("q") cityName: String,
++        @Query("appid") apiKey: String,
++        @Query("units") units: String = "metric",
++        @Query("lang") lang: String = "es"
++    ): Call<WeatherResponse>
++}
+\ No newline at end of file
+Index: app/src/main/AndroidManifest.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    xmlns:tools=\"http://schemas.android.com/tools\">\r\n\r\n    <application\r\n        android:allowBackup=\"true\"\r\n        android:dataExtractionRules=\"@xml/data_extraction_rules\"\r\n        android:fullBackupContent=\"@xml/backup_rules\"\r\n        android:icon=\"@mipmap/ic_launcher\"\r\n        android:label=\"@string/app_name\"\r\n        android:roundIcon=\"@mipmap/ic_launcher_round\"\r\n        android:supportsRtl=\"true\"\r\n        android:theme=\"@style/Theme.KikiFocus\">\r\n        <activity\r\n            android:name=\".MainActivity\"\r\n            android:exported=\"true\"\r\n            android:label=\"@string/app_name\"\r\n            android:theme=\"@style/Theme.KikiFocus\">\r\n            <intent-filter>\r\n                <action android:name=\"android.intent.action.MAIN\" />\r\n\r\n                <category android:name=\"android.intent.category.LAUNCHER\" />\r\n            </intent-filter>\r\n        </activity>\r\n    </application>\r\n\r\n</manifest>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+--- a/app/src/main/AndroidManifest.xml	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/AndroidManifest.xml	(date 1769070782835)
+@@ -1,7 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools">
+-
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
+         android:allowBackup="true"
+         android:dataExtractionRules="@xml/data_extraction_rules"
+@@ -14,7 +13,6 @@
+         <activity
+             android:name=".MainActivity"
+             android:exported="true"
+-            android:label="@string/app_name"
+             android:theme="@style/Theme.KikiFocus">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+Index: app/src/main/java/com/example/kikifocus/MainActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus\r\n\r\nimport android.os.Bundle\r\nimport androidx.activity.ComponentActivity\r\nimport androidx.activity.compose.setContent\r\nimport com.example.kikifocus.ui.theme.KikiFocusTheme\r\n\r\nclass MainActivity : ComponentActivity() {\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        setContent {\r\n            PantallaRegistro(auth)\r\n        }\r\n    }\r\n}\r\n@Composable\r\nfun PantallaLogin(auth: FirebaseAuth) {\r\n    var email by remember { mutableStateOf(\"\") }\r\n    var password by remember { mutableStateOf(\"\") }\r\n\r\n    Column(\r\n        modifier = Modifier.fillMaxSize().padding(24.dp),\r\n        horizontalAlignment = Alignment.CenterHorizontally,\r\n        verticalArrangement = Arrangement.Center\r\n    ) {\r\n        Text(text = \"Iniciar Sesión\", style = MaterialTheme.typography.headlineMedium)\r\n\r\n        Spacer(modifier = Modifier.height(32.dp))\r\n\r\n        OutlinedTextField(\r\n            value = email,\r\n            onValueChange = { email = it },\r\n            label = { Text(\"Correo electrónico\") },\r\n            modifier = Modifier.fillMaxWidth()\r\n        )\r\n\r\n        Spacer(modifier = Modifier.height(16.dp))\r\n\r\n        OutlinedTextField(\r\n            value = password,\r\n            onValueChange = { password = it },\r\n            label = { Text(\"Contraseña\") },\r\n            visualTransformation = PasswordVisualTransformation(),\r\n            modifier = Modifier.fillMaxWidth()\r\n        )\r\n\r\n        Spacer(modifier = Modifier.height(24.dp))\r\n\r\n        Button(\r\n            onClick = {\r\n                if (email.isNotEmpty() && password.isNotEmpty()) {\r\n                    auth.signInWithEmailAndPassword(email, password)\r\n                        .addOnCompleteListener { task ->\r\n                            if (task.isSuccessful) {\r\n                                println(\"¡Login correcto! Bienvenida de nuevo a Kiki Focus\")\r\n                            } else {\r\n                                println(\"Error al entrar: ${task.exception?.message}\")\r\n                            }\r\n                        }\r\n                }\r\n            },\r\n            modifier = Modifier.fillMaxWidth()\r\n        ) {\r\n            Text(\"Ingresar\")\r\n        }\r\n    }\r\n}\r\n@Composable\r\nfun PantallaRegistro(auth: FirebaseAuth) {\r\n    var email by remember { mutableStateOf(\"\") }\r\n    var password by remember { mutableStateOf(\"\") }\r\n\r\n    Column(\r\n        modifier = Modifier.fillMaxSize().padding(24.dp),\r\n        horizontalAlignment = Alignment.CenterHorizontally,\r\n        verticalArrangement = Arrangement.Center\r\n    ) {\r\n        Text(text = \"Kiki Focus\", style = MaterialTheme.typography.headlineMedium)\r\n\r\n        Spacer(modifier = Modifier.height(32.dp))\r\n\r\n        OutlinedTextField(\r\n            value = email,\r\n            onValueChange = { email = it },\r\n            label = { Text(\"Correo electrónico\") },\r\n            modifier = Modifier.fillMaxWidth()\r\n        )\r\n\r\n        Spacer(modifier = Modifier.height(16.dp))\r\n\r\n        OutlinedTextField(\r\n            value = password,\r\n            onValueChange = { password = it },\r\n            label = { Text(\"Contraseña\") },\r\n            visualTransformation = PasswordVisualTransformation(),\r\n            modifier = Modifier.fillMaxWidth()\r\n        )\r\n\r\n        Spacer(modifier = Modifier.height(24.dp))\r\n\r\n        Button(\r\n            onClick = {\r\n                if (email.isNotEmpty() && password.isNotEmpty()) {\r\n                    auth.createUserWithEmailAndPassword(email, password)\r\n                        .addOnCompleteListener { task ->\r\n                            if (task.isSuccessful) {\r\n                                println(\"Usuario creado con éxito\")\r\n                            } else {\r\n                                println(\"Error: ${task.exception?.message}\")\r\n                            }\r\n                        }\r\n                }\r\n            },\r\n            modifier = Modifier.fillMaxWidth()\r\n        ) {\r\n            Text(\"Registrarse\")\r\n        }\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/MainActivity.kt b/app/src/main/java/com/example/kikifocus/MainActivity.kt
+--- a/app/src/main/java/com/example/kikifocus/MainActivity.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/MainActivity.kt	(date 1769093644710)
+@@ -3,117 +3,32 @@
+ import android.os.Bundle
+ import androidx.activity.ComponentActivity
+ import androidx.activity.compose.setContent
++import androidx.activity.enableEdgeToEdge
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.ui.Modifier
++import androidx.lifecycle.viewmodel.compose.viewModel
+ import com.example.kikifocus.ui.theme.KikiFocusTheme
++import com.example.kikifocus.ui.theme.screens.KikiLoadingScreen
++import com.example.kikifocus.utils.AppViewModel
++import com.google.firebase.Firebase
++import com.google.firebase.auth.auth
+ 
+ class MainActivity : ComponentActivity() {
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
++        val auth = Firebase.auth
++        enableEdgeToEdge()
+         setContent {
+-            PantallaRegistro(auth)
+-        }
+-    }
+-}
+-@Composable
+-fun PantallaLogin(auth: FirebaseAuth) {
+-    var email by remember { mutableStateOf("") }
+-    var password by remember { mutableStateOf("") }
+-
+-    Column(
+-        modifier = Modifier.fillMaxSize().padding(24.dp),
+-        horizontalAlignment = Alignment.CenterHorizontally,
+-        verticalArrangement = Arrangement.Center
+-    ) {
+-        Text(text = "Iniciar Sesión", style = MaterialTheme.typography.headlineMedium)
+-
+-        Spacer(modifier = Modifier.height(32.dp))
+-
+-        OutlinedTextField(
+-            value = email,
+-            onValueChange = { email = it },
+-            label = { Text("Correo electrónico") },
+-            modifier = Modifier.fillMaxWidth()
+-        )
+-
+-        Spacer(modifier = Modifier.height(16.dp))
+-
+-        OutlinedTextField(
+-            value = password,
+-            onValueChange = { password = it },
+-            label = { Text("Contraseña") },
+-            visualTransformation = PasswordVisualTransformation(),
+-            modifier = Modifier.fillMaxWidth()
+-        )
+-
+-        Spacer(modifier = Modifier.height(24.dp))
+-
+-        Button(
+-            onClick = {
+-                if (email.isNotEmpty() && password.isNotEmpty()) {
+-                    auth.signInWithEmailAndPassword(email, password)
+-                        .addOnCompleteListener { task ->
+-                            if (task.isSuccessful) {
+-                                println("¡Login correcto! Bienvenida de nuevo a Kiki Focus")
+-                            } else {
+-                                println("Error al entrar: ${task.exception?.message}")
+-                            }
+-                        }
+-                }
+-            },
+-            modifier = Modifier.fillMaxWidth()
+-        ) {
+-            Text("Ingresar")
+-        }
+-    }
+-}
+-@Composable
+-fun PantallaRegistro(auth: FirebaseAuth) {
+-    var email by remember { mutableStateOf("") }
+-    var password by remember { mutableStateOf("") }
+-
+-    Column(
+-        modifier = Modifier.fillMaxSize().padding(24.dp),
+-        horizontalAlignment = Alignment.CenterHorizontally,
+-        verticalArrangement = Arrangement.Center
+-    ) {
+-        Text(text = "Kiki Focus", style = MaterialTheme.typography.headlineMedium)
+-
+-        Spacer(modifier = Modifier.height(32.dp))
+-
+-        OutlinedTextField(
+-            value = email,
+-            onValueChange = { email = it },
+-            label = { Text("Correo electrónico") },
+-            modifier = Modifier.fillMaxWidth()
+-        )
+-
+-        Spacer(modifier = Modifier.height(16.dp))
+-
+-        OutlinedTextField(
+-            value = password,
+-            onValueChange = { password = it },
+-            label = { Text("Contraseña") },
+-            visualTransformation = PasswordVisualTransformation(),
+-            modifier = Modifier.fillMaxWidth()
+-        )
+-
+-        Spacer(modifier = Modifier.height(24.dp))
+-
+-        Button(
+-            onClick = {
+-                if (email.isNotEmpty() && password.isNotEmpty()) {
+-                    auth.createUserWithEmailAndPassword(email, password)
+-                        .addOnCompleteListener { task ->
+-                            if (task.isSuccessful) {
+-                                println("Usuario creado con éxito")
+-                            } else {
+-                                println("Error: ${task.exception?.message}")
+-                            }
+-                        }
+-                }
+-            },
+-            modifier = Modifier.fillMaxWidth()
+-        ) {
+-            Text("Registrarse")
++            KikiFocusTheme {
++                val appViewModel: AppViewModel = viewModel()
++                Box(modifier = Modifier.fillMaxSize()) {
++                    KikiApp(appViewModel = appViewModel)
++                    if (appViewModel.isLoading) {
++                        KikiLoadingScreen()
++                    }
++                }
++            }
+         }
+     }
+ }
+\ No newline at end of file
+Index: app/build.gradle.kts
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>plugins {\r\n    alias(libs.plugins.android.application)\r\n    alias(libs.plugins.kotlin.android)\r\n    alias(libs.plugins.kotlin.compose)\r\n}\r\n\r\nandroid {\r\n    namespace = \"com.example.kikifocus\"\r\n    compileSdk {\r\n        version = release(36)\r\n    }\r\n\r\n    defaultConfig {\r\n        applicationId = \"com.example.kikifocus\"\r\n        minSdk = 24\r\n        targetSdk = 36\r\n        versionCode = 1\r\n        versionName = \"1.0\"\r\n\r\n        testInstrumentationRunner = \"androidx.test.runner.AndroidJUnitRunner\"\r\n    }\r\n\r\n    buildTypes {\r\n        release {\r\n            isMinifyEnabled = false\r\n            proguardFiles(\r\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\r\n                \"proguard-rules.pro\"\r\n            )\r\n        }\r\n    }\r\n    compileOptions {\r\n        sourceCompatibility = JavaVersion.VERSION_11\r\n        targetCompatibility = JavaVersion.VERSION_11\r\n    }\r\n    kotlinOptions {\r\n        jvmTarget = \"11\"\r\n    }\r\n    buildFeatures {\r\n        compose = true\r\n    }\r\n}\r\n\r\ndependencies {\r\n    implementation(libs.androidx.core.ktx)\r\n    implementation(libs.androidx.lifecycle.runtime.ktx)\r\n    implementation(libs.androidx.activity.compose)\r\n    implementation(platform(libs.androidx.compose.bom))\r\n    implementation(libs.androidx.compose.ui)\r\n    implementation(libs.androidx.compose.ui.graphics)\r\n    implementation(libs.androidx.compose.ui.tooling.preview)\r\n    implementation(libs.androidx.compose.material3)\r\n    testImplementation(libs.junit)\r\n    androidTestImplementation(libs.androidx.junit)\r\n    androidTestImplementation(libs.androidx.espresso.core)\r\n    androidTestImplementation(platform(libs.androidx.compose.bom))\r\n    androidTestImplementation(libs.androidx.compose.ui.test.junit4)\r\n    debugImplementation(libs.androidx.compose.ui.tooling)\r\n    debugImplementation(libs.androidx.compose.ui.test.manifest)\r\n    implementation(\"androidx.navigation:navigation-compose:2.8.0\")\r\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0\")\r\n    implementation(\"androidx.compose.material:material-icons-extended:1.7.0\")\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/build.gradle.kts	(date 1769092313310)
+@@ -2,18 +2,17 @@
+     alias(libs.plugins.android.application)
+     alias(libs.plugins.kotlin.android)
+     alias(libs.plugins.kotlin.compose)
++    alias(libs.plugins.google.gms.google.services)
+ }
+ 
+ android {
+     namespace = "com.example.kikifocus"
+-    compileSdk {
+-        version = release(36)
+-    }
++    compileSdk = 36
+ 
+     defaultConfig {
+         applicationId = "com.example.kikifocus"
+         minSdk = 24
+-        targetSdk = 36
++        targetSdk = 35
+         versionCode = 1
+         versionName = "1.0"
+ 
+@@ -43,6 +42,12 @@
+ 
+ dependencies {
+     implementation(libs.androidx.core.ktx)
++    implementation("com.github.bumptech.glide:glide:4.16.0")
++    implementation("com.google.firebase:firebase-auth")
++    implementation("com.vanniktech:android-image-cropper:4.6.0")
++    implementation("com.squareup.retrofit2:retrofit:2.9.0")
++    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
++    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+     implementation(libs.androidx.lifecycle.runtime.ktx)
+     implementation(libs.androidx.activity.compose)
+     implementation(platform(libs.androidx.compose.bom))
+@@ -50,6 +55,9 @@
+     implementation(libs.androidx.compose.ui.graphics)
+     implementation(libs.androidx.compose.ui.tooling.preview)
+     implementation(libs.androidx.compose.material3)
++    implementation(libs.firebase.auth)
++    implementation("com.google.android.gms:play-services-auth:20.7.0")
++    implementation("io.coil-kt:coil-gif:2.6.0")
+     testImplementation(libs.junit)
+     androidTestImplementation(libs.androidx.junit)
+     androidTestImplementation(libs.androidx.espresso.core)
+@@ -60,4 +68,5 @@
+     implementation("androidx.navigation:navigation-compose:2.8.0")
+     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
+     implementation("androidx.compose.material:material-icons-extended:1.7.0")
++    implementation("io.coil-kt:coil-compose:2.4.0")
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/ui/theme/Color.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme\r\nimport androidx.compose.ui.graphics.Brush\r\nimport androidx.compose.ui.graphics.Color\r\n\r\n\r\nval KikiBackgroundGradient = Brush.linearGradient(\r\n    colors = listOf(\r\n        Color(0xFFFCE7F3),\r\n        Color(0xFFF3E8FF),\r\n        Color(0xFFDBEAFE)\r\n    )\r\n)\r\nval KikiButtonGradient = Brush.horizontalGradient(\r\n    colors = listOf(\r\n        Color(0xFFF472B6),\r\n        Color(0xFFC084FC)\r\n    )\r\n)\r\nval KikiDarkGradientBrush = Brush.verticalGradient(\r\n    colors = listOf(\r\n        Color(0xFF4A0E4E),\r\n        Color(0xFF2E1065),\r\n        Color(0xFF1E1B4B)\r\n    )\r\n)\r\nval DarkNavBackground = Color(0xFF151520)\r\nval DarkTextPrimary = Color(0xFFFFFFFF)\r\nval Pink400 = Color(0xFFF472B6)\r\nval Pink100 = Color(0xFFF8BBD0)\r\nval PurplePrimary = Color(0xFFC084FC)\r\nval PurpleDark = Color(0xFFA855F7)\r\nval PurpleLightBorder = Color(0xFFE9D5FF)\r\nval TextGray = Color(0xFF6B7280)\r\nval GlassWhite = Color(0xCCFFFFFF)\r\nval OrangePastel = Color(0xFFFFF7ED)\r\nval OrangeIcon = Color(0xFFFB923C)\r\nval GreenPastel = Color(0xFFF0FDF4)\r\nval GreenIcon = Color(0xFF4ADE80)\r\nval BluePastel = Color(0xFFEFF6FF)\r\nval BlueIcon = Color(0xFF60A5FA)\r\nval PurplePastel = Color(0xFFFAF5FF)\r\nval PurpleIcon = Color(0xFFA855F7)
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/Color.kt b/app/src/main/java/com/example/kikifocus/ui/theme/Color.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/Color.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/Color.kt	(date 1769043371665)
+@@ -1,42 +1,32 @@
+ package com.example.kikifocus.ui.theme
++
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ 
+-
+-val KikiBackgroundGradient = Brush.linearGradient(
+-    colors = listOf(
+-        Color(0xFFFCE7F3),
+-        Color(0xFFF3E8FF),
+-        Color(0xFFDBEAFE)
+-    )
+-)
+-val KikiButtonGradient = Brush.horizontalGradient(
+-    colors = listOf(
+-        Color(0xFFF472B6),
+-        Color(0xFFC084FC)
+-    )
+-)
+-val KikiDarkGradientBrush = Brush.verticalGradient(
+-    colors = listOf(
+-        Color(0xFF4A0E4E),
+-        Color(0xFF2E1065),
+-        Color(0xFF1E1B4B)
+-    )
+-)
+-val DarkNavBackground = Color(0xFF151520)
+-val DarkTextPrimary = Color(0xFFFFFFFF)
++//COLORES PRINCIPALES
+ val Pink400 = Color(0xFFF472B6)
+-val Pink100 = Color(0xFFF8BBD0)
+ val PurplePrimary = Color(0xFFC084FC)
+-val PurpleDark = Color(0xFFA855F7)
++//val PurpleDark = Color(0xFFA855F7)
+ val PurpleLightBorder = Color(0xFFE9D5FF)
+ val TextGray = Color(0xFF6B7280)
+ val GlassWhite = Color(0xCCFFFFFF)
+-val OrangePastel = Color(0xFFFFF7ED)
+-val OrangeIcon = Color(0xFFFB923C)
+-val GreenPastel = Color(0xFFF0FDF4)
+-val GreenIcon = Color(0xFF4ADE80)
+-val BluePastel = Color(0xFFEFF6FF)
+-val BlueIcon = Color(0xFF60A5FA)
+-val PurplePastel = Color(0xFFFAF5FF)
+-val PurpleIcon = Color(0xFFA855F7)
+\ No newline at end of file
++
++//DEGRADADOS
++val KikiBackgroundGradient = Brush.linearGradient(
++    colors = listOf(Color(0xFFFCE7F3), Color(0xFFF3E8FF), Color(0xFFE0F2FE))
++)
++val KikiDarkGradientBrush = Brush.verticalGradient(
++    colors = listOf(Color(0xFF4A0E4E), Color(0xFF2E1065), Color(0xFF1E1B4B))
++)
++val KikiButtonGradient = Brush.horizontalGradient(
++    colors = listOf(Pink400, PurplePrimary)
++)
++
++//DARK MODE
++val DarkNavBackground = Color(0xFF151520)
++
++//TARJETAS PASTEL
++val OrangePastel = Color(0xFFFFF7ED); val OrangeIcon = Color(0xFFFB923C)
++val GreenPastel = Color(0xFFF0FDF4); val GreenIcon = Color(0xFF4ADE80)
++val BluePastel = Color(0xFFEFF6FF); val BlueIcon = Color(0xFF60A5FA)
++val PurplePastel = Color(0xFFFAF5FF); val PurpleIcon = Color(0xFFA855F7)
+\ No newline at end of file
+Index: app/src/main/java/com/example/kikifocus/ui/theme/Theme.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.kikifocus.ui.theme\r\nimport android.app.Activity\r\nimport androidx.compose.foundation.isSystemInDarkTheme\r\nimport androidx.compose.material3.MaterialTheme\r\nimport androidx.compose.material3.darkColorScheme\r\nimport androidx.compose.material3.lightColorScheme\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.runtime.SideEffect\r\nimport androidx.compose.ui.graphics.Color\r\nimport androidx.compose.ui.graphics.toArgb\r\nimport androidx.compose.ui.platform.LocalView\r\nimport androidx.core.view.WindowCompat\r\n\r\n//Claro\r\nprivate val LightColorScheme = lightColorScheme(\r\n    primary = PurplePrimary,\r\n    background = Color.White,\r\n    surface = Color.White,\r\n    onBackground = Color.Black,\r\n    onSurface = Color.Black\r\n)\r\n\r\n//Oscuro\r\nprivate val DarkColorScheme = darkColorScheme(\r\n    primary = PurplePrimary,\r\n    background = Color(0xFF1E1B4B),\r\n    surface = Color.White,\r\n    onBackground = Color.White,\r\n    onSurface = Color.Black\r\n)\r\n@Composable\r\nfun KikiFocusTheme(\r\n    darkTheme: Boolean = isSystemInDarkTheme(),\r\n    content: @Composable () -> Unit\r\n) {\r\n    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme\r\n    val view = LocalView.current\r\n    if (!view.isInEditMode) {\r\n        SideEffect {\r\n            val window = (view.context as Activity).window\r\n            window.statusBarColor = Color.Transparent.toArgb()\r\n            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme\r\n        }\r\n    }\r\n    MaterialTheme(\r\n        colorScheme = colorScheme,\r\n        typography = Typography,\r\n        content = content\r\n    )\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/ui/theme/Theme.kt b/app/src/main/java/com/example/kikifocus/ui/theme/Theme.kt
+--- a/app/src/main/java/com/example/kikifocus/ui/theme/Theme.kt	(revision 69510e0296bee6f404a8b621365473c75ac935f7)
++++ b/app/src/main/java/com/example/kikifocus/ui/theme/Theme.kt	(date 1769042681178)
+@@ -38,7 +38,9 @@
+     if (!view.isInEditMode) {
+         SideEffect {
+             val window = (view.context as Activity).window
++            @Suppress("DEPRECATION")
+             window.statusBarColor = Color.Transparent.toArgb()
++
+             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+         }
+     }
+Index: app/src/main/java/com/example/kikifocus/utils/api/WeatherResponse.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/kikifocus/utils/api/WeatherResponse.kt b/app/src/main/java/com/example/kikifocus/utils/api/WeatherResponse.kt
+new file mode 100644
+--- /dev/null	(date 1769094039917)
++++ b/app/src/main/java/com/example/kikifocus/utils/api/WeatherResponse.kt	(date 1769094039917)
+@@ -0,0 +1,16 @@
++package com.example.kikifocus.utils.api
++
++import com.google.gson.annotations.SerializedName
++
++data class WeatherResponse(
++    val main: MainData,
++    val weather: List<WeatherData>,
++    val name: String
++)
++data class MainData(
++    val temp: Double
++)
++data class WeatherData(
++    val description: String,
++    val icon: String
++)
+\ No newline at end of file

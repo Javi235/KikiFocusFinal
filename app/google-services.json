@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "228993242300",
+    "project_id": "primerproyecto-8d921",
+    "storage_bucket": "primerproyecto-8d921.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:228993242300:android:7a4492a60df4c555deacb9",
+        "android_client_info": {
+          "package_name": "Kiki.Focus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaAucGVWEQCzqTOSJCBeMVIycI9dvKA_U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:228993242300:android:628ff4ad53476122deacb9",
+        "android_client_info": {
+          "package_name": "com.example.kikifocus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaAucGVWEQCzqTOSJCBeMVIycI9dvKA_U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
