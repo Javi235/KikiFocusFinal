@@ -11,21 +11,20 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kikifocus.ui.theme.KikiFocusTheme
 import com.example.kikifocus.ui.theme.screens.KikiLoadingScreen
 import com.example.kikifocus.utils.AppViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val auth = Firebase.auth
         enableEdgeToEdge()
         setContent {
             KikiFocusTheme {
                 val appViewModel: AppViewModel = viewModel()
-                Box(modifier = Modifier.fillMaxSize()) {
-                    KikiApp(appViewModel = appViewModel)
-                    if (appViewModel.isLoading) {
-                        KikiLoadingScreen()
+                KikiFocusTheme(darkTheme = appViewModel.isDarkTheme) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        KikiApp(appViewModel = appViewModel)
+                        if (appViewModel.isLoading) {
+                            KikiLoadingScreen()
+                        }
                     }
                 }
             }

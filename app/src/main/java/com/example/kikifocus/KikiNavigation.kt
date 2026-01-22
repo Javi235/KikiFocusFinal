@@ -7,8 +7,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.kikifocus.ui.theme.screens.AvatarGalleryScreen
+import com.example.kikifocus.ui.theme.screens.AvatarOptionsScreen
 import com.example.kikifocus.ui.theme.screens.LoginScreen
 import com.example.kikifocus.ui.theme.screens.MainScreen
+import com.example.kikifocus.ui.theme.screens.PomodoroScreen
 import com.example.kikifocus.ui.theme.screens.RegisterScreen
 import com.example.kikifocus.utils.AppViewModel
 import com.google.firebase.Firebase
@@ -19,7 +22,11 @@ import com.google.firebase.auth.userProfileChangeRequest
 fun KikiApp(appViewModel: AppViewModel) {
     val navController = rememberNavController()
     val context = LocalContext.current
-    NavHost(navController = navController, startDestination = "login") {
+    val mainViewModel: MainViewModel = viewModel()
+    val startDestination = if (Firebase.auth.currentUser != null) "home" else "login"
+
+    NavHost(navController = navController, startDestination = startDestination) {
+
         composable("login") {
             LoginScreen(
                 onLogin = { email, password ->
@@ -29,29 +36,18 @@ fun KikiApp(appViewModel: AppViewModel) {
                             .addOnCompleteListener { task ->
                                 appViewModel.stopLoading()
                                 if (task.isSuccessful) {
-                                    navController.navigate("home") {
-                                        popUpTo("login") { inclusive = true }
-                                    }
+                                    navController.navigate("home") { popUpTo("login") { inclusive = true } }
                                 } else {
-                                    val exception = task.exception
-                                    val errorMessage = when {
-                                        exception?.message?.contains("user-not-found") == true ||
-                                                exception?.message?.contains("INVALID_LOGIN_CREDENTIALS") == true -> "El correo no está registrado o credenciales inválidas."
-
-                                        exception is com.google.firebase.auth.FirebaseAuthInvalidUserException -> "El correo no existe."
-                                        exception is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException -> "Contraseña incorrecta."
-                                        else -> "Error: ${exception?.localizedMessage}"
-                                    }
-                                    Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                                 }
                             }
                     }
                 },
-                onRegisterClick = {
-                    navController.navigate("register")
-                }
+                onRegisterClick = { navController.navigate("register") },
+                isDarkTheme = appViewModel.isDarkTheme // <--- ¡AQUÍ LO PASAMOS!
             )
         }
+
         composable("register") {
             RegisterScreen (
                 onRegister = { name, email, password ->
@@ -63,9 +59,7 @@ fun KikiApp(appViewModel: AppViewModel) {
                                 result.user?.updateProfile(profileUpdates)
                                     ?.addOnCompleteListener {
                                         appViewModel.stopLoading()
-                                        navController.navigate("home") {
-                                            popUpTo("login") { inclusive = true }
-                                        }
+                                        navController.navigate("home") { popUpTo("login") { inclusive = true } }
                                     }
                             }
                             .addOnFailureListener { e ->
@@ -74,21 +68,38 @@ fun KikiApp(appViewModel: AppViewModel) {
                             }
                     }
                 },
-                onBackToLogin = {
-                    navController.popBackStack()
-                }
+                onBackToLogin = { navController.popBackStack() },
+                isDarkTheme = appViewModel.isDarkTheme // <--- ¡AQUÍ TAMBIÉN!
             )
         }
+
         composable("home") {
-            val mainViewModel: MainViewModel = viewModel()
             MainScreen(
                 viewModel = mainViewModel,
+                appViewModel = appViewModel,
                 onLogout = {
                     Firebase.auth.signOut()
-                    navController.navigate("login") {
-                        popUpTo("home") { inclusive = true }
-                    }
-                }
+                    navController.navigate("login") { popUpTo("home") { inclusive = true } }
+                },
+                onAvatarClick = { navController.navigate("avatar_options") }
+            )
+        }
+        composable("pomodoro") {
+            PomodoroScreen()
+        }
+
+        composable("avatar_options") {
+            AvatarOptionsScreen(
+                onOptionSelected = { option -> if (option == "gallery") navController.navigate("avatar_gallery") },
+                onUserImageSelected = { image -> mainViewModel.userAvatar = image; navController.popBackStack() },
+                isDarkTheme = appViewModel.isDarkTheme
+            )
+        }
+
+        composable("avatar_gallery") {
+            AvatarGalleryScreen(
+                onAvatarSelected = { resId -> mainViewModel.userAvatar = resId; navController.popBackStack(); navController.popBackStack() },
+                isDarkTheme = appViewModel.isDarkTheme
             )
         }
     }

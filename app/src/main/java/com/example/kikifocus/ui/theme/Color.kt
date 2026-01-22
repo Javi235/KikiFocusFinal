@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.Color
 //COLORES PRINCIPALES
 val Pink400 = Color(0xFFF472B6)
 val PurplePrimary = Color(0xFFC084FC)
-//val PurpleDark = Color(0xFFA855F7)
+val PurpleDark = Color(0xFFA855F7)
 val PurpleLightBorder = Color(0xFFE9D5FF)
 val TextGray = Color(0xFF6B7280)
 val GlassWhite = Color(0xCCFFFFFF)

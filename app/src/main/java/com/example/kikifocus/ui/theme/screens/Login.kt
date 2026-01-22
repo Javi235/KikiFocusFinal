@@ -3,6 +3,11 @@ package com.example.kikifocus.ui.theme.screens
 import android.util.Patterns
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -10,15 +15,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kikifocus.ui.theme.PurplePrimary
 import com.example.kikifocus.ui.theme.TextGray
 import com.example.kikifocus.ui.theme.components.*
+
 @Composable
-fun LoginScreen(onLogin: (String, String) -> Unit, onRegisterClick: () -> Unit) {
+fun LoginScreen(
+    onLogin: (String, String) -> Unit,
+    onRegisterClick: () -> Unit,
+    isDarkTheme: Boolean // <--- 1. NUEVO PARAMETRO
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
     var emailError by remember { mutableStateOf<String?>(null) }
     var passwordError by remember { mutableStateOf<String?>(null) }
 
@@ -31,7 +43,8 @@ fun LoginScreen(onLogin: (String, String) -> Unit, onRegisterClick: () -> Unit) 
         if (isValid) onLogin(email, password)
     }
 
-    KikiBackground {
+    // 2. PASAMOS EL TEMA AL FONDO
+    KikiBackground(isDarkTheme = isDarkTheme) {
         Text("✨", fontSize = 50.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 50.dp, start = 30.dp).alpha(0.8f))
         Text("🌙", fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 40.dp, end = 30.dp).alpha(0.8f))
 
@@ -55,9 +68,18 @@ fun LoginScreen(onLogin: (String, String) -> Unit, onRegisterClick: () -> Unit) 
                     value = password,
                     onValueChange = { password = it; passwordError = null },
                     label = "Contraseña",
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     isError = passwordError != null,
-                    errorMessage = passwordError
+                    errorMessage = passwordError,
+                    trailingIcon = {
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Icon(
+                                imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                contentDescription = "Toggle Pass",
+                                tint = TextGray
+                            )
+                        }
+                    }
                 )
                 Spacer(modifier = Modifier.height(32.dp))
 

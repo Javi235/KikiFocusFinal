@@ -2,7 +2,6 @@ package com.example.kikifocus.ui.theme.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,22 +16,28 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kikifocus.ui.theme.*
 
-//FONDO
+// 1. FONDO
 @Composable
-fun KikiBackground(content: @Composable BoxScope.() -> Unit) {
-    val isDark = isSystemInDarkTheme()
-    val brush = if (isDark) KikiDarkGradientBrush else KikiBackgroundGradient
+fun KikiBackground(
+    isDarkTheme: Boolean,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val brush = if (isDarkTheme) KikiDarkGradientBrush else KikiBackgroundGradient
     Box(modifier = Modifier.fillMaxSize().background(brush), content = content)
 }
 
-//TARJETA CRISTAL
+// 2. TARJETA CRISTAL FLEXIBLE
 @Composable
-fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun GlassCard(
+    modifier: Modifier = Modifier,
+    containerColor: Color = GlassWhite, // <--- Color por defecto
+    content: @Composable ColumnScope.() -> Unit
+) {
     Card(
         modifier = modifier.shadow(10.dp, RoundedCornerShape(24.dp)),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = GlassWhite),
-        border = BorderStroke(1.dp, Color.White)
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.2f))
     ) {
         Column(
             modifier = Modifier.padding(32.dp),
@@ -42,12 +47,13 @@ fun GlassCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
     }
 }
 
-//INPUT
+// 3. INPUT
 @Composable
 fun KikiInput(
     value: String, onValueChange: (String) -> Unit, label: String,
     modifier: Modifier = Modifier, isError: Boolean = false, errorMessage: String? = null,
-    visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None
+    visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
+    trailingIcon: @Composable (() -> Unit)? = null
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(label, fontSize = 14.sp, color = if (isError) Color.Red else Color.DarkGray, modifier = Modifier.padding(bottom = 4.dp, start = 4.dp))
@@ -56,6 +62,7 @@ fun KikiInput(
             shape = RoundedCornerShape(12.dp),
             visualTransformation = visualTransformation,
             isError = isError,
+            trailingIcon = trailingIcon,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = Color.White.copy(0.5f),
                 unfocusedContainerColor = Color.White.copy(0.5f),
@@ -73,6 +80,7 @@ fun KikiInput(
     }
 }
 
+// 4. BOTÓN
 @Composable
 fun KikiGradientButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
@@ -86,9 +94,17 @@ fun KikiGradientButton(text: String, onClick: () -> Unit, modifier: Modifier = M
     }
 }
 
-//TARJETA ESTADÍSTICAS
+// 5. TARJETA ESTADÍSTICAS FLEXIBLE
 @Composable
-fun PastelStatCard(emoji: String, value: String, label: String, backgroundColor: Color, iconColor: Color, modifier: Modifier = Modifier) {
+fun PastelStatCard(
+    emoji: String,
+    value: String,
+    label: String,
+    backgroundColor: Color,
+    iconColor: Color,
+    modifier: Modifier = Modifier,
+    textColor: Color = Color.Black // <--- Color de texto flexible
+) {
     Card(
         modifier = modifier.shadow(2.dp, RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
@@ -100,8 +116,8 @@ fun PastelStatCard(emoji: String, value: String, label: String, backgroundColor:
             }
             Spacer(modifier = Modifier.height(12.dp))
             Column {
-                Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.Black)
-                Text(label, fontSize = 12.sp, color = TextGray)
+                Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = textColor)
+                Text(label, fontSize = 12.sp, color = textColor.copy(alpha = 0.7f))
             }
         }
     }
