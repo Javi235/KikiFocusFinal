@@ -42,6 +42,9 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
+    implementation("com.google.firebase:firebase-storage-ktx")
+    implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("com.google.firebase:firebase-auth")
     implementation("com.vanniktech:android-image-cropper:4.6.0")

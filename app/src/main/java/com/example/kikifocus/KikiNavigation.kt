@@ -7,36 +7,36 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.kikifocus.ui.theme.screens.AvatarGalleryScreen
-import com.example.kikifocus.ui.theme.screens.AvatarOptionsScreen
-import com.example.kikifocus.ui.theme.screens.LoginScreen
-import com.example.kikifocus.ui.theme.screens.MainScreen
-import com.example.kikifocus.ui.theme.screens.PomodoroScreen
-import com.example.kikifocus.ui.theme.screens.RegisterScreen
+import com.example.kikifocus.ui.theme.screens.*
 import com.example.kikifocus.utils.AppViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
-import com.google.firebase.auth.userProfileChangeRequest
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.auth.ktx.userProfileChangeRequest
+import com.google.firebase.ktx.Firebase
 
 @Composable
 fun KikiApp(appViewModel: AppViewModel) {
     val navController = rememberNavController()
     val context = LocalContext.current
     val mainViewModel: MainViewModel = viewModel()
-    val startDestination = if (Firebase.auth.currentUser != null) "home" else "login"
+
+    // Verificamos sesión con Firebase KTX
+    val auth = Firebase.auth
+    val startDestination = if (auth.currentUser != null) "home" else "login"
 
     NavHost(navController = navController, startDestination = startDestination) {
 
+        // --- PANTALLA DE LOGIN ---
         composable("login") {
             LoginScreen(
                 onLogin = { email, password ->
                     appViewModel.showLoading {
-                        val auth = Firebase.auth
                         auth.signInWithEmailAndPassword(email, password)
                             .addOnCompleteListener { task ->
                                 appViewModel.stopLoading()
                                 if (task.isSuccessful) {
-                                    navController.navigate("home") { popUpTo("login") { inclusive = true } }
+                                    navController.navigate("home") {
+                                        popUpTo("login") { inclusive = true }
+                                    }
                                 } else {
                                     Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                                 }
@@ -44,22 +44,24 @@ fun KikiApp(appViewModel: AppViewModel) {
                     }
                 },
                 onRegisterClick = { navController.navigate("register") },
-                isDarkTheme = appViewModel.isDarkTheme // <--- ¡AQUÍ LO PASAMOS!
+                isDarkTheme = appViewModel.isDarkTheme
             )
         }
 
+        // --- PANTALLA DE REGISTRO ---
         composable("register") {
-            RegisterScreen (
+            RegisterScreen(
                 onRegister = { name, email, password ->
                     appViewModel.showLoading {
-                        val auth = Firebase.auth
                         auth.createUserWithEmailAndPassword(email, password)
                             .addOnSuccessListener { result ->
                                 val profileUpdates = userProfileChangeRequest { displayName = name }
                                 result.user?.updateProfile(profileUpdates)
                                     ?.addOnCompleteListener {
                                         appViewModel.stopLoading()
-                                        navController.navigate("home") { popUpTo("login") { inclusive = true } }
+                                        navController.navigate("home") {
+                                            popUpTo("login") { inclusive = true }
+                                        }
                                     }
                             }
                             .addOnFailureListener { e ->
@@ -69,36 +71,50 @@ fun KikiApp(appViewModel: AppViewModel) {
                     }
                 },
                 onBackToLogin = { navController.popBackStack() },
-                isDarkTheme = appViewModel.isDarkTheme // <--- ¡AQUÍ TAMBIÉN!
+                isDarkTheme = appViewModel.isDarkTheme
             )
         }
 
+        // --- PANTALLA PRINCIPAL (Contenedor de Pestañas) ---
         composable("home") {
             MainScreen(
                 viewModel = mainViewModel,
                 appViewModel = appViewModel,
                 onLogout = {
-                    Firebase.auth.signOut()
-                    navController.navigate("login") { popUpTo("home") { inclusive = true } }
+                    auth.signOut()
+                    navController.navigate("login") {
+                        popUpTo("home") { inclusive = true }
+                    }
                 },
-                onAvatarClick = { navController.navigate("avatar_options") }
+                onAvatarClick = {
+                    // Mantenemos el parámetro para que compile con MainScreen.
+                    // La navegación al perfil ahora ocurre internamente en MainScreen.
+                }
             )
         }
-        composable("pomodoro") {
-            PomodoroScreen()
-        }
 
+        // --- OPCIONES DE AVATAR (EXTERNAS) ---
         composable("avatar_options") {
             AvatarOptionsScreen(
-                onOptionSelected = { option -> if (option == "gallery") navController.navigate("avatar_gallery") },
-                onUserImageSelected = { image -> mainViewModel.userAvatar = image; navController.popBackStack() },
+                onOptionSelected = { option ->
+                    if (option == "gallery") navController.navigate("avatar_gallery")
+                },
+                onUserImageSelected = { image ->
+                    mainViewModel.userAvatar = image
+                    navController.popBackStack()
+                },
                 isDarkTheme = appViewModel.isDarkTheme
             )
         }
 
         composable("avatar_gallery") {
             AvatarGalleryScreen(
-                onAvatarSelected = { resId -> mainViewModel.userAvatar = resId; navController.popBackStack(); navController.popBackStack() },
+                onAvatarSelected = { resId ->
+                    mainViewModel.userAvatar = resId
+                    // Regresamos a la pantalla anterior
+                    navController.popBackStack()
+                    navController.popBackStack()
+                },
                 isDarkTheme = appViewModel.isDarkTheme
             )
         }
