@@ -26,7 +26,7 @@ import com.example.kikifocus.ui.theme.components.*
 fun LoginScreen(
     onLogin: (String, String) -> Unit,
     onRegisterClick: () -> Unit,
-    isDarkTheme: Boolean // <--- 1. NUEVO PARAMETRO
+    isDarkTheme: Boolean
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -43,7 +43,7 @@ fun LoginScreen(
         if (isValid) onLogin(email, password)
     }
 
-    // 2. PASAMOS EL TEMA AL FONDO
+    // 2. Background Theme
     KikiBackground(isDarkTheme = isDarkTheme) {
         Text("✨", fontSize = 50.sp, modifier = Modifier.align(Alignment.TopStart).padding(top = 50.dp, start = 30.dp).alpha(0.8f))
         Text("🌙", fontSize = 40.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 40.dp, end = 30.dp).alpha(0.8f))

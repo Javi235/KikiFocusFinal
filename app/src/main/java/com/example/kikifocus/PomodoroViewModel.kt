@@ -108,7 +108,7 @@ class PomodoroViewModel(application: Application) : AndroidViewModel(application
         updateProgress()
     }
 
-    fun adjustTime(seconds: Long, onTap:() -> Unit): Unit {
+    fun adjustTime(seconds: Long, onTap:() -> Unit){
         if (!isRunning && !showRepeatOption) {
             val newTime = timeLeft + seconds
             if (newTime in 60..5940) {
@@ -154,3 +154,8 @@ class PomodoroViewModel(application: Application) : AndroidViewModel(application
         endBreakPlayer?.release()
     }
     }
+
+
+
+
+

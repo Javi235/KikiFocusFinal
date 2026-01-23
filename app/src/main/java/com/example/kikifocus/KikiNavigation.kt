@@ -36,6 +36,10 @@ fun KikiApp(appViewModel: AppViewModel) {
                             .addOnCompleteListener { task ->
                                 appViewModel.stopLoading()
                                 if (task.isSuccessful) {
+                                    val firebaseUser = Firebase.auth.currentUser
+                                    val name = firebaseUser?.displayName ?: ""
+                                    appViewModel.updateUserName(name)
+
                                     navController.navigate("home") { popUpTo("login") { inclusive = true } }
                                 } else {
                                     Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
@@ -59,6 +63,7 @@ fun KikiApp(appViewModel: AppViewModel) {
                                 result.user?.updateProfile(profileUpdates)
                                     ?.addOnCompleteListener {
                                         appViewModel.stopLoading()
+                                        appViewModel.updateUserName(name)
                                         navController.navigate("home") { popUpTo("login") { inclusive = true } }
                                     }
                             }
@@ -69,7 +74,7 @@ fun KikiApp(appViewModel: AppViewModel) {
                     }
                 },
                 onBackToLogin = { navController.popBackStack() },
-                isDarkTheme = appViewModel.isDarkTheme // <--- ¡AQUÍ TAMBIÉN!
+                isDarkTheme = appViewModel.isDarkTheme //
             )
         }
 

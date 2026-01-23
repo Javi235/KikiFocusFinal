@@ -10,30 +10,41 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class AppViewModel : ViewModel() {
+
+    var userName by mutableStateOf("")
+        private set
+
+    fun updateUserName(name: String) {
+        userName = name
+    }
+
+    var isDarkTheme by mutableStateOf(false)
+        private set
+
     var isLoading by mutableStateOf(false)
         private set
-    var isDarkTheme by mutableStateOf(false)
+
     fun showLoading(block: () -> Unit) {
         isLoading = true
-        viewModelScope.launch {
-            delay(1000)
-            block()
-        }
+        block()
     }
-    fun obtenerSaludo(): String {
-        val calendario = Calendar.getInstance()
-        val hora = calendario.get(Calendar.HOUR_OF_DAY)
 
+    fun stopLoading() {
+        isLoading = false
+    }
+
+    fun toggleTheme() {
+        isDarkTheme = !isDarkTheme
+    }
+
+
+    // --- SALUDO ---
+    fun obtenerSaludo(): String {
+        val hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         return when (hora) {
             in 6..11 -> "Buenos días ☀️"
             in 12..19 -> "Buenas tardes 🌅"
             else -> "Buenas noches 🌑"
         }
-    }
-    fun stopLoading() {
-        isLoading = false
-    }
-    fun toggleTheme() {
-        isDarkTheme = !isDarkTheme
     }
 }
