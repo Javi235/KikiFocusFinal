@@ -160,3 +160,5 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
     }
 }
 
+private fun PomodoroViewModel.adjustTime(seconds: Long) {}
+
