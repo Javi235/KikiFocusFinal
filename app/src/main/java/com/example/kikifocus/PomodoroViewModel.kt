@@ -108,30 +108,30 @@ class PomodoroViewModel(application: Application) : AndroidViewModel(application
         updateProgress()
     }
 
-    fun adjustTime(seconds: Long) {
+    fun adjustTime(seconds: Long, onTap:() ->Unit): Unit {
         if (!isRunning && !showRepeatOption) {
             val newTime = timeLeft + seconds
             if (newTime in 60..5940) {
                 timeLeft = newTime
                 if (isFocusMode) customFocusTime = newTime else customBreakTime = newTime
-                updateProgress()
+                onTap()
             }
         }
     }
-
-    fun startAdjustingTime(seconds: Long, onTick: () -> Unit) { // <-- Se agregó el bloque onTick
-        if (isRunning || showRepeatOption) return
-        adjustmentJob?.cancel()
-        adjustmentJob = viewModelScope.launch {
-            var currentDelay = 300L
-            while (true) {
-                adjustTime(seconds)
-                onTick() // Se ejecuta la vibración aquí
-                delay(currentDelay)
-                if (currentDelay > 80L) currentDelay -= 40L
-            }
-        }
-    }
+//
+//    fun startAdjustingTime(seconds: Long, onTick: () -> Unit) { // <-- Se agregó el bloque onTick
+//        if (isRunning || showRepeatOption) return
+//        adjustmentJob?.cancel()
+//        adjustmentJob = viewModelScope.launch {
+//            var currentDelay = 300L
+//            while (true) {
+//                adjustTime(seconds)
+//                onTick() // Se ejecuta la vibración aquí
+//                delay(currentDelay)
+//                if (currentDelay > 80L) currentDelay -= 40L
+//            }
+//        }
+//    }
 
     fun stopAdjustingTime() {
         adjustmentJob?.cancel()
@@ -153,4 +153,6 @@ class PomodoroViewModel(application: Application) : AndroidViewModel(application
         bellPlayer?.release()
         endBreakPlayer?.release()
     }
+
+    fun adjustTime(seconds: Long) {}
 }

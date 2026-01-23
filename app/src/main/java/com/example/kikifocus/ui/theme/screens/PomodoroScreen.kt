@@ -90,9 +90,9 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Box(Modifier.size(48.dp).pointerInput(Unit) {
                         detectTapGestures(
-                            onPress = { viewModel.startAdjustingTime(-60L) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                            onPress = { viewModel.adjustTime(-60) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
                                 try { awaitRelease() } finally { viewModel.stopAdjustingTime() } },
-                            onTap = { viewModel.adjustTime(-60L); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+                            onTap = { viewModel.adjustTime(60); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                         )
                     }, contentAlignment = Alignment.Center) { Icon(Icons.Default.Remove, "Menos", tint = mainColor) }
 
@@ -100,9 +100,9 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
 
                     Box(Modifier.size(48.dp).pointerInput(Unit) {
                         detectTapGestures(
-                            onPress = { viewModel.startAdjustingTime(60L) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                            onPress = { viewModel.adjustTime(60) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
                                 try { awaitRelease() } finally { viewModel.stopAdjustingTime() } },
-                            onTap = { viewModel.adjustTime(60L); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+                            onTap = { viewModel.adjustTime(60); haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                         )
                     }, contentAlignment = Alignment.Center) { Icon(Icons.Default.Add, "Más", tint = mainColor) }
                 }
@@ -159,3 +159,4 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = androidx.lifecycle.viewmodel.c
         }
     }
 }
+
